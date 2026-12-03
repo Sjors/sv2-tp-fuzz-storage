@@ -414,13 +414,13 @@ _Z14ser_readdata32I10DataStreamEjRT_:
    95|     55|}
 
 _Z12MakeByteSpanINSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEDaRKT_:
-   85|     68|{
-   86|     68|    return std::as_bytes(std::span{v});
-   87|     68|}
+   85|     66|{
+   86|     66|    return std::as_bytes(std::span{v});
+   87|     66|}
 _Z20MakeWritableByteSpanIRNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEDaOT_:
-   90|     68|{
-   91|     68|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
-   92|     68|}
+   90|     66|{
+   91|     66|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
+   92|     66|}
 _Z12MakeByteSpanI7uint256EDaRKT_:
    85|     55|{
    86|     55|    return std::as_bytes(std::span{v});
@@ -459,10 +459,10 @@ _ZN10DataStreamlsItEERS_RKT_:
   244|    165|        return (*this);
   245|    165|    }
 _ZN10DataStream5writeENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-  235|    618|    {
+  235|    616|    {
   236|       |        // Write to the end of the buffer
-  237|    618|        vch.insert(vch.end(), src.begin(), src.end());
-  238|    618|    }
+  237|    616|        vch.insert(vch.end(), src.begin(), src.end());
+  238|    616|    }
 _ZN10DataStreamlsIjEERS_RKT_:
   242|     55|    {
   243|     55|        ::Serialize(*this, obj);
@@ -474,32 +474,32 @@ _ZN10DataStreamrsIRtEERS_OT_:
   251|    165|        return (*this);
   252|    165|    }
 _ZN10DataStream4readENSt3__14spanISt4byteLm18446744073709551615EEE:
-  202|    618|    {
-  203|    618|        if (dst.size() == 0) return;
+  202|    616|    {
+  203|    616|        if (dst.size() == 0) return;
   ------------------
-  |  Branch (203:13): [True: 0, False: 618]
+  |  Branch (203:13): [True: 0, False: 616]
   ------------------
   204|       |
   205|       |        // Read from the beginning of the buffer
-  206|    618|        auto next_read_pos{CheckedAdd(m_read_pos, dst.size())};
-  207|    618|        if (!next_read_pos.has_value() || next_read_pos.value() > vch.size()) {
+  206|    616|        auto next_read_pos{CheckedAdd(m_read_pos, dst.size())};
+  207|    616|        if (!next_read_pos.has_value() || next_read_pos.value() > vch.size()) {
   ------------------
-  |  Branch (207:13): [True: 0, False: 618]
-  |  Branch (207:43): [True: 0, False: 618]
+  |  Branch (207:13): [True: 0, False: 616]
+  |  Branch (207:43): [True: 0, False: 616]
   ------------------
   208|      0|            throw std::ios_base::failure("DataStream::read(): end of data");
   209|      0|        }
-  210|    618|        memcpy(dst.data(), &vch[m_read_pos], dst.size());
-  211|    618|        if (next_read_pos.value() == vch.size()) {
+  210|    616|        memcpy(dst.data(), &vch[m_read_pos], dst.size());
+  211|    616|        if (next_read_pos.value() == vch.size()) {
   ------------------
-  |  Branch (211:13): [True: 55, False: 563]
+  |  Branch (211:13): [True: 55, False: 561]
   ------------------
   212|     55|            m_read_pos = 0;
   213|     55|            vch.clear();
   214|     55|            return;
   215|     55|        }
-  216|    563|        m_read_pos = next_read_pos.value();
-  217|    563|    }
+  216|    561|        m_read_pos = next_read_pos.value();
+  217|    561|    }
 _ZN10DataStreamrsIRjEERS_OT_:
   249|     55|    {
   250|     55|        ::Unserialize(*this, obj);
@@ -518,26 +518,26 @@ random.cpp:_ZN16secure_allocatorIN12_GLOBAL__N_18RNGStateEE10deallocateEPS1_m:
    42|      2|    }
 
 _ZN25zero_after_free_allocatorISt4byteE10deallocateEPS0_m:
-   30|    324|    {
-   31|    324|        if (p != nullptr)
+   30|    322|    {
+   31|    322|        if (p != nullptr)
   ------------------
-  |  Branch (31:13): [True: 324, False: 0]
+  |  Branch (31:13): [True: 322, False: 0]
   ------------------
-   32|    324|            memory_cleanse(p, sizeof(T) * n);
-   33|    324|        std::allocator<T>{}.deallocate(p, n);
-   34|    324|    }
+   32|    322|            memory_cleanse(p, sizeof(T) * n);
+   33|    322|        std::allocator<T>{}.deallocate(p, n);
+   34|    322|    }
 _ZN25zero_after_free_allocatorISt4byteE8allocateEm:
-   25|    324|    {
-   26|    324|        return std::allocator<T>{}.allocate(n);
-   27|    324|    }
+   25|    322|    {
+   26|    322|        return std::allocator<T>{}.allocate(n);
+   27|    322|    }
 
 _Z14memory_cleansePvm:
-   15|    446|{
+   15|    444|{
    16|       |#if defined(WIN32)
    17|       |    /* SecureZeroMemory is guaranteed not to be optimized out. */
    18|       |    SecureZeroMemory(ptr, len);
    19|       |#else
-   20|    446|    std::memset(ptr, 0, len);
+   20|    444|    std::memset(ptr, 0, len);
    21|       |
    22|       |    /* Memory barrier that scares the compiler away from optimizing out the memset.
    23|       |     *
@@ -550,9 +550,9 @@ _Z14memory_cleansePvm:
    30|       |     * just not remove it entirely. See "Dead Store Elimination (Still) Considered Harmful" by
    31|       |     * Yang et al. (USENIX Security 2017) for more background.
    32|       |     */
-   33|    446|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
-   34|    446|#endif
-   35|    446|}
+   33|    444|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
+   34|    444|#endif
+   35|    444|}
 
 _ZN5ArenaD2Ev:
    48|      2|Arena::~Arena() = default;
@@ -666,7 +666,7 @@ _ZN4node20Sv2Bytes255Formatter3SerI10DataStreamNSt3__112basic_stringIcNS3_11char
    49|    275|        s << static_cast<uint8_t>(v.size());
    50|    275|        if (!v.empty()) s.write(MakeByteSpan(v));
   ------------------
-  |  Branch (50:13): [True: 68, False: 207]
+  |  Branch (50:13): [True: 66, False: 209]
   ------------------
    51|    275|    }
 _ZN4node21Sv2SetupConnectionMsg11UnserializeI10DataStreamEEvRT_:
@@ -689,7 +689,7 @@ _ZN4node20Sv2Bytes255Formatter5UnserI10DataStreamNSt3__112basic_stringIcNS3_11ch
    58|    275|        v.resize(size);
    59|    275|        if (size != 0) s.read(MakeWritableByteSpan(v));
   ------------------
-  |  Branch (59:13): [True: 68, False: 207]
+  |  Branch (59:13): [True: 66, False: 209]
   ------------------
    60|    275|    }
 
@@ -860,14 +860,14 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
   214|    275|  uint64_t result = 0;
   215|    275|  size_t offset = 0;
   216|       |
-  217|    384|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
+  217|    381|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
   ------------------
-  |  Branch (217:10): [True: 384, False: 0]
-  |  Branch (217:43): [True: 275, False: 109]
+  |  Branch (217:10): [True: 381, False: 0]
+  |  Branch (217:43): [True: 275, False: 106]
   ------------------
   218|    275|         remaining_bytes_ != 0) {
   ------------------
-  |  Branch (218:10): [True: 109, False: 166]
+  |  Branch (218:10): [True: 106, False: 169]
   ------------------
   219|       |    // Pull bytes off the end of the seed data. Experimentally, this seems to
   220|       |    // allow the fuzzer to more easily explore the input space. This makes
@@ -875,10 +875,10 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
   222|       |    // and this data is often used to encode length of data read by
   223|       |    // |ConsumeBytes|. Separating out read lengths makes it easier modify the
   224|       |    // contents of the data that is actually read.
-  225|    109|    --remaining_bytes_;
-  226|    109|    result = (result << CHAR_BIT) | data_ptr_[remaining_bytes_];
-  227|    109|    offset += CHAR_BIT;
-  228|    109|  }
+  225|    106|    --remaining_bytes_;
+  226|    106|    result = (result << CHAR_BIT) | data_ptr_[remaining_bytes_];
+  227|    106|    offset += CHAR_BIT;
+  228|    106|  }
   229|       |
   230|       |  // Avoid division by 0, in case |range + 1| results in overflow.
   231|    275|  if (range != std::numeric_limits<decltype(range)>::max())
@@ -1288,24 +1288,24 @@ _Z22inline_assertion_checkILb1EbEOT0_S1_PKciS3_S3_:
    84|    112|}
 
 _Z10CheckedAddImENSt3__18optionalIT_EES2_S2_:
-   27|    618|{
-   28|    618|    if (AdditionOverflow(i, j)) {
+   27|    616|{
+   28|    616|    if (AdditionOverflow(i, j)) {
   ------------------
-  |  Branch (28:9): [True: 0, False: 618]
+  |  Branch (28:9): [True: 0, False: 616]
   ------------------
    29|      0|        return std::nullopt;
    30|      0|    }
-   31|    618|    return i + j;
-   32|    618|}
+   31|    616|    return i + j;
+   32|    616|}
 _Z16AdditionOverflowImEbT_S0_:
-   16|    618|{
-   17|    618|    static_assert(std::is_integral_v<T>, "Integral required.");
+   16|    616|{
+   17|    616|    static_assert(std::is_integral_v<T>, "Integral required.");
    18|       |    if constexpr (std::numeric_limits<T>::is_signed) {
    19|       |        return (i > 0 && j > std::numeric_limits<T>::max() - i) ||
    20|       |               (i < 0 && j < std::numeric_limits<T>::min() - i);
    21|       |    }
-   22|    618|    return std::numeric_limits<T>::max() - i < j;
-   23|    618|}
+   22|    616|    return std::numeric_limits<T>::max() - i < j;
+   23|    616|}
 
 _Z11SetMockTimeNSt3__16chrono8durationIxNS_5ratioILl1ELl1EEEEE:
    43|     57|{
