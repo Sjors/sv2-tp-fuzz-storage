@@ -31,10 +31,10 @@ _Z16htole16_internalt:
    21|    112|        else return host_16bits;
    22|    112|}
 _Z16htole64_internalm:
-   59|    388|{
+   59|    389|{
    60|       |    if constexpr (std::endian::native == std::endian::big) return internal_bswap_64(host_64bits);
-   61|    388|        else return host_64bits;
-   62|    388|}
+   61|    389|        else return host_64bits;
+   62|    389|}
 _Z16htole32_internalj:
    39|    560|{
    40|       |    if constexpr (std::endian::native == std::endian::big) return internal_bswap_32(host_32bits);
@@ -250,25 +250,25 @@ _ZN9prevectorILj36EhjiEaSEOS0_:
   252|    112|        return *this;
   253|    112|    }
 _ZN9prevectorILj36EhjiE8item_ptrEi:
-  167|    604|    T* item_ptr(difference_type pos) { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
+  167|    607|    T* item_ptr(difference_type pos) { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
   ------------------
-  |  Branch (167:47): [True: 400, False: 204]
+  |  Branch (167:47): [True: 388, False: 219]
   ------------------
 _ZNK9prevectorILj36EhjiE9is_directEv:
-  134|  4.67k|    bool is_direct() const { return _size <= N; }
+  134|  4.71k|    bool is_direct() const { return _size <= N; }
 _ZN9prevectorILj36EhjiE10direct_ptrEi:
-  130|    604|    T* direct_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.direct) + pos; }
+  130|    607|    T* direct_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.direct) + pos; }
 _ZN9prevectorILj36EhjiE12indirect_ptrEi:
-  132|    204|    T* indirect_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.indirect_contents.indirect) + pos; }
+  132|    219|    T* indirect_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.indirect_contents.indirect) + pos; }
 _ZN9prevectorILj36EhjiE15change_capacityEj:
-  136|    508|    void change_capacity(size_type new_capacity) {
-  137|    508|        if (new_capacity <= N) {
+  136|    515|    void change_capacity(size_type new_capacity) {
+  137|    515|        if (new_capacity <= N) {
   ------------------
-  |  Branch (137:13): [True: 304, False: 204]
+  |  Branch (137:13): [True: 296, False: 219]
   ------------------
-  138|    304|            if (!is_direct()) {
+  138|    296|            if (!is_direct()) {
   ------------------
-  |  Branch (138:17): [True: 0, False: 304]
+  |  Branch (138:17): [True: 0, False: 296]
   ------------------
   139|      0|                T* indirect = indirect_ptr(0);
   140|      0|                T* src = indirect;
@@ -277,10 +277,10 @@ _ZN9prevectorILj36EhjiE15change_capacityEj:
   143|      0|                free(indirect);
   144|      0|                _size -= N + 1;
   145|      0|            }
-  146|    304|        } else {
-  147|    204|            if (!is_direct()) {
+  146|    296|        } else {
+  147|    219|            if (!is_direct()) {
   ------------------
-  |  Branch (147:17): [True: 0, False: 204]
+  |  Branch (147:17): [True: 0, False: 219]
   ------------------
   148|       |                /* FIXME: Because malloc/realloc here won't call new_handler if allocation fails, assert
   149|       |                    success. These should instead use an allocator or new/delete so that handlers
@@ -291,99 +291,99 @@ _ZN9prevectorILj36EhjiE15change_capacityEj:
   |  Branch (152:17): [True: 0, False: 0]
   ------------------
   153|      0|                _union.indirect_contents.capacity = new_capacity;
-  154|    204|            } else {
-  155|    204|                char* new_indirect = static_cast<char*>(malloc(((size_t)sizeof(T)) * new_capacity));
-  156|    204|                assert(new_indirect);
+  154|    219|            } else {
+  155|    219|                char* new_indirect = static_cast<char*>(malloc(((size_t)sizeof(T)) * new_capacity));
+  156|    219|                assert(new_indirect);
   ------------------
-  |  Branch (156:17): [True: 204, False: 0]
+  |  Branch (156:17): [True: 219, False: 0]
   ------------------
-  157|    204|                T* src = direct_ptr(0);
-  158|    204|                T* dst = reinterpret_cast<T*>(new_indirect);
-  159|    204|                memcpy(dst, src, size() * sizeof(T));
-  160|    204|                _union.indirect_contents.indirect = new_indirect;
-  161|    204|                _union.indirect_contents.capacity = new_capacity;
-  162|    204|                _size += N + 1;
-  163|    204|            }
-  164|    204|        }
-  165|    508|    }
+  157|    219|                T* src = direct_ptr(0);
+  158|    219|                T* dst = reinterpret_cast<T*>(new_indirect);
+  159|    219|                memcpy(dst, src, size() * sizeof(T));
+  160|    219|                _union.indirect_contents.indirect = new_indirect;
+  161|    219|                _union.indirect_contents.capacity = new_capacity;
+  162|    219|                _size += N + 1;
+  163|    219|            }
+  164|    219|        }
+  165|    515|    }
 _ZNK9prevectorILj36EhjiE3endEv:
-  266|    328|    const_iterator end() const { return const_iterator(item_ptr(size())); }
+  266|    330|    const_iterator end() const { return const_iterator(item_ptr(size())); }
 _ZNK9prevectorILj36EhjiE8item_ptrEi:
-  168|    791|    const T* item_ptr(difference_type pos) const { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
+  168|    794|    const T* item_ptr(difference_type pos) const { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
   ------------------
-  |  Branch (168:59): [True: 451, False: 340]
+  |  Branch (168:59): [True: 429, False: 365]
   ------------------
 _ZNK9prevectorILj36EhjiE10direct_ptrEi:
-  131|    451|    const T* direct_ptr(difference_type pos) const { return reinterpret_cast<const T*>(_union.direct) + pos; }
+  131|    429|    const T* direct_ptr(difference_type pos) const { return reinterpret_cast<const T*>(_union.direct) + pos; }
 _ZNK9prevectorILj36EhjiE12indirect_ptrEi:
-  133|    340|    const T* indirect_ptr(difference_type pos) const { return reinterpret_cast<const T*>(_union.indirect_contents.indirect) + pos; }
+  133|    365|    const T* indirect_ptr(difference_type pos) const { return reinterpret_cast<const T*>(_union.indirect_contents.indirect) + pos; }
 _ZNK9prevectorILj36EhjiE4sizeEv:
-  255|  1.65k|    size_type size() const {
-  256|  1.65k|        return is_direct() ? _size : _size - N - 1;
+  255|  1.67k|    size_type size() const {
+  256|  1.67k|        return is_direct() ? _size : _size - N - 1;
   ------------------
-  |  Branch (256:16): [True: 1.25k, False: 408]
+  |  Branch (256:16): [True: 1.24k, False: 438]
   ------------------
-  257|  1.65k|    }
+  257|  1.67k|    }
 _ZNK9prevectorILj36EhjiE5beginEv:
-  264|    328|    const_iterator begin() const { return const_iterator(item_ptr(0)); }
+  264|    330|    const_iterator begin() const { return const_iterator(item_ptr(0)); }
 _ZNK9prevectorILj36EhjiE14const_iteratordeEv:
-   93|  10.7k|        const T& operator*() const { return *ptr; }
+   93|  10.6k|        const T& operator*() const { return *ptr; }
 _ZNK9prevectorILj36EhjiE14const_iteratorneES1_:
-  107|  10.7k|        bool operator!=(const_iterator x) const { return ptr != x.ptr; }
+  107|  10.6k|        bool operator!=(const_iterator x) const { return ptr != x.ptr; }
 _ZN9prevectorILj36EhjiE14const_iteratorppEv:
    96|  10.3k|        const_iterator& operator++() { ptr++; return *this; }
 _ZNK9prevectorILj36EhjiE5emptyEv:
-  259|    276|    bool empty() const {
-  260|    276|        return size() == 0;
-  261|    276|    }
+  259|    277|    bool empty() const {
+  260|    277|        return size() == 0;
+  261|    277|    }
 _ZN9prevectorILj36EhjiEC2EOS0_:
   232|    122|        : _union(std::move(other._union)), _size(other._size)
   233|    122|    {
   234|    122|        other._size = 0;
   235|    122|    }
 _ZNK9prevectorILj36EhjiE4dataEv:
-  493|    135|    const value_type* data() const {
-  494|    135|        return item_ptr(0);
-  495|    135|    }
+  493|    134|    const value_type* data() const {
+  494|    134|        return item_ptr(0);
+  495|    134|    }
 _ZN9prevectorILj36EhjiEC2Ev:
-  204|    276|    prevector() = default;
+  204|    277|    prevector() = default;
 _ZN9prevectorILj36EhjiEaSERKS0_:
-  237|    164|    prevector& operator=(const prevector<N, T, Size, Diff>& other) {
-  238|    164|        if (&other == this) {
+  237|    165|    prevector& operator=(const prevector<N, T, Size, Diff>& other) {
+  238|    165|        if (&other == this) {
   ------------------
-  |  Branch (238:13): [True: 0, False: 164]
+  |  Branch (238:13): [True: 0, False: 165]
   ------------------
   239|      0|            return *this;
   240|      0|        }
-  241|    164|        assign(other.begin(), other.end());
-  242|    164|        return *this;
-  243|    164|    }
+  241|    165|        assign(other.begin(), other.end());
+  242|    165|        return *this;
+  243|    165|    }
 _ZN9prevectorILj36EhjiE6assignITkNSt3__114input_iteratorENS0_14const_iteratorEEEvT_S4_:
-  194|    164|    void assign(InputIterator first, InputIterator last) {
-  195|    164|        size_type n = last - first;
-  196|    164|        clear();
-  197|    164|        if (capacity() < n) {
+  194|    165|    void assign(InputIterator first, InputIterator last) {
+  195|    165|        size_type n = last - first;
+  196|    165|        clear();
+  197|    165|        if (capacity() < n) {
   ------------------
-  |  Branch (197:13): [True: 68, False: 96]
+  |  Branch (197:13): [True: 73, False: 92]
   ------------------
-  198|     68|            change_capacity(n);
-  199|     68|        }
-  200|    164|        _size += n;
-  201|    164|        fill(item_ptr(0), first, last);
-  202|    164|    }
+  198|     73|            change_capacity(n);
+  199|     73|        }
+  200|    165|        _size += n;
+  201|    165|        fill(item_ptr(0), first, last);
+  202|    165|    }
 _ZN9prevectorILj36EhjiE5clearEv:
-  311|    164|    void clear() {
-  312|    164|        resize(0);
-  313|    164|    }
+  311|    165|    void clear() {
+  312|    165|        resize(0);
+  313|    165|    }
 _ZN9prevectorILj36EhjiE6resizeEj:
-  284|    164|    void resize(size_type new_size) {
-  285|    164|        size_type cur_size = size();
-  286|    164|        if (cur_size == new_size) {
+  284|    165|    void resize(size_type new_size) {
+  285|    165|        size_type cur_size = size();
+  286|    165|        if (cur_size == new_size) {
   ------------------
-  |  Branch (286:13): [True: 164, False: 0]
+  |  Branch (286:13): [True: 165, False: 0]
   ------------------
-  287|    164|            return;
-  288|    164|        }
+  287|    165|            return;
+  288|    165|        }
   289|      0|        if (cur_size > new_size) {
   ------------------
   |  Branch (289:13): [True: 0, False: 0]
@@ -402,77 +402,77 @@ _ZN9prevectorILj36EhjiE6resizeEj:
   298|      0|        _size += increase;
   299|      0|    }
 _ZNK9prevectorILj36EhjiE8capacityEv:
-  268|    164|    size_t capacity() const {
-  269|    164|        if (is_direct()) {
+  268|    165|    size_t capacity() const {
+  269|    165|        if (is_direct()) {
   ------------------
-  |  Branch (269:13): [True: 164, False: 0]
+  |  Branch (269:13): [True: 165, False: 0]
   ------------------
-  270|    164|            return N;
-  271|    164|        } else {
+  270|    165|            return N;
+  271|    165|        } else {
   272|      0|            return _union.indirect_contents.capacity;
   273|      0|        }
-  274|    164|    }
+  274|    165|    }
 _ZN9prevectorILj36EhjiE4fillITkNSt3__114input_iteratorENS0_14const_iteratorEEEvPhT_S5_:
-  175|    328|    void fill(T* dst, InputIterator first, InputIterator last) {
-  176|  10.7k|        while (first != last) {
+  175|    330|    void fill(T* dst, InputIterator first, InputIterator last) {
+  176|  10.6k|        while (first != last) {
   ------------------
-  |  Branch (176:16): [True: 10.3k, False: 328]
+  |  Branch (176:16): [True: 10.3k, False: 330]
   ------------------
   177|  10.3k|            new(static_cast<void*>(dst)) T(*first);
   178|  10.3k|            ++dst;
   179|  10.3k|            ++first;
   180|  10.3k|        }
-  181|    328|    }
+  181|    330|    }
 _ZN9prevectorILj36EhjiEC2ERKS0_:
-  224|    164|    prevector(const prevector<N, T, Size, Diff>& other) {
-  225|    164|        size_type n = other.size();
-  226|    164|        change_capacity(n);
-  227|    164|        _size += n;
-  228|    164|        fill(item_ptr(0), other.begin(),  other.end());
-  229|    164|    }
+  224|    165|    prevector(const prevector<N, T, Size, Diff>& other) {
+  225|    165|        size_type n = other.size();
+  226|    165|        change_capacity(n);
+  227|    165|        _size += n;
+  228|    165|        fill(item_ptr(0), other.begin(),  other.end());
+  229|    165|    }
 _ZN9prevectorILj36EhjiED2Ev:
-  430|    838|    ~prevector() {
-  431|    838|        if (!is_direct()) {
+  430|    841|    ~prevector() {
+  431|    841|        if (!is_direct()) {
   ------------------
-  |  Branch (431:13): [True: 204, False: 634]
+  |  Branch (431:13): [True: 219, False: 622]
   ------------------
-  432|    204|            free(_union.indirect_contents.indirect);
-  433|    204|            _union.indirect_contents.indirect = nullptr;
-  434|    204|        }
-  435|    838|    }
+  432|    219|            free(_union.indirect_contents.indirect);
+  433|    219|            _union.indirect_contents.indirect = nullptr;
+  434|    219|        }
+  435|    841|    }
 _ZN9prevectorILj36EhjiE14const_iteratorC2EPKh:
-   91|    656|        const_iterator(const T* ptr_) : ptr(ptr_) {}
+   91|    660|        const_iterator(const T* ptr_) : ptr(ptr_) {}
 _ZN9prevectorILj36EhjiEC2ITkNSt3__114input_iteratorENS2_11__wrap_iterIPhEEEET_S6_:
-  217|    276|    prevector(InputIterator first, InputIterator last) {
-  218|    276|        size_type n = last - first;
-  219|    276|        change_capacity(n);
-  220|    276|        _size += n;
-  221|    276|        fill(item_ptr(0), first, last);
-  222|    276|    }
+  217|    277|    prevector(InputIterator first, InputIterator last) {
+  218|    277|        size_type n = last - first;
+  219|    277|        change_capacity(n);
+  220|    277|        _size += n;
+  221|    277|        fill(item_ptr(0), first, last);
+  222|    277|    }
 _ZN9prevectorILj36EhjiE4fillITkNSt3__114input_iteratorENS2_11__wrap_iterIPhEEEEvS4_T_S6_:
-  175|    276|    void fill(T* dst, InputIterator first, InputIterator last) {
-  176|  5.53k|        while (first != last) {
+  175|    277|    void fill(T* dst, InputIterator first, InputIterator last) {
+  176|  5.51k|        while (first != last) {
   ------------------
-  |  Branch (176:16): [True: 5.25k, False: 276]
+  |  Branch (176:16): [True: 5.23k, False: 277]
   ------------------
-  177|  5.25k|            new(static_cast<void*>(dst)) T(*first);
-  178|  5.25k|            ++dst;
-  179|  5.25k|            ++first;
-  180|  5.25k|        }
-  181|    276|    }
+  177|  5.23k|            new(static_cast<void*>(dst)) T(*first);
+  178|  5.23k|            ++dst;
+  179|  5.23k|            ++first;
+  180|  5.23k|        }
+  181|    277|    }
 _ZmiN9prevectorILj36EhjiE14const_iteratorES1_:
-  100|    164|        difference_type friend operator-(const_iterator a, const_iterator b) { return (&(*a) - &(*b)); }
+  100|    165|        difference_type friend operator-(const_iterator a, const_iterator b) { return (&(*a) - &(*b)); }
 
 _ZN6CTxOutC2ERKl7CScript:
-   56|    164|{
-   57|    164|    nValue = nValueIn;
-   58|    164|    scriptPubKey = scriptPubKeyIn;
-   59|    164|}
+   56|    165|{
+   57|    165|    nValue = nValueIn;
+   58|    165|    scriptPubKey = scriptPubKeyIn;
+   59|    165|}
 
 _ZN6CTxOut16SerializationOpsI12VectorWriterKS_15ActionSerializeEEvRT0_RT_T1_:
-  162|    164|    SERIALIZE_METHODS(CTxOut, obj) { READWRITE(obj.nValue, obj.scriptPubKey); }
+  162|    165|    SERIALIZE_METHODS(CTxOut, obj) { READWRITE(obj.nValue, obj.scriptPubKey); }
   ------------------
-  |  |  145|    164|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    165|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 
 _Z30MakeRandDeterministicDANGEROUSRK7uint256:
@@ -507,14 +507,14 @@ random.cpp:_ZN12_GLOBAL__N_18RNGState17MakeDeterministicERK7uint256:
   403|    112|    }
 
 _ZN7CScript16SerializationOpsI12VectorWriterKS_15ActionSerializeEEvRT0_RT_T1_:
-  463|    164|    SERIALIZE_METHODS(CScript, obj) { READWRITE(AsBase<CScriptBase>(obj)); }
+  463|    165|    SERIALIZE_METHODS(CScript, obj) { READWRITE(AsBase<CScriptBase>(obj)); }
   ------------------
-  |  |  145|    164|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    165|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 _ZN7CScriptC2Ev:
-  459|    276|    CScript() = default;
+  459|    277|    CScript() = default;
 _ZN7CScriptC2ITkNSt3__114input_iteratorENS1_11__wrap_iterIPhEEEET_S5_:
-  461|    276|    CScript(InputIterator first, InputIterator last) : CScriptBase{first, last} { }
+  461|    277|    CScript(InputIterator first, InputIterator last) : CScriptBase{first, last} { }
 
 secp256k1.c:secp256k1_ecmult_gen_context_clear:
    26|      2|static void secp256k1_ecmult_gen_context_clear(secp256k1_ecmult_gen_context *ecmult_gen_ctx) {
@@ -686,9 +686,9 @@ _Z14ser_readdata64I10DataStreamEmRT_:
   106|    112|    return le64toh_internal(obj);
   107|    112|}
 _Z14ser_writedata8I12VectorWriterEvRT_h:
-   55|    164|{
-   56|    164|    s.write(std::as_bytes(std::span{&obj, 1}));
-   57|    164|}
+   55|    165|{
+   56|    165|    s.write(std::as_bytes(std::span{&obj, 1}));
+   57|    165|}
 _Z9SerializeI10DataStreamN4node17Sv2NewTemplateMsgEQ12SerializableIT0_T_EEvRS4_RKS3_:
   744|    112|{
   745|    112|    a.Serialize(os);
@@ -706,75 +706,75 @@ sv2_messages.cpp:_ZL5UsingIN4node20Sv2Bytes255FormatterERK7CScriptE7WrapperIT_RT
 _ZN7WrapperIN4node20Sv2Bytes255FormatterERK7CScriptEC2ES4_:
   472|    112|    explicit Wrapper(T obj) : m_object(obj) {}
 _Z13SerializeManyI12VectorWriterJ6CTxOutEEvRT_DpRKT0_:
-  986|    164|{
-  987|    164|    (::Serialize(s, args), ...);
-  988|    164|}
+  986|    165|{
+  987|    165|    (::Serialize(s, args), ...);
+  988|    165|}
 _Z9SerializeI12VectorWriter6CTxOutQ12SerializableIT0_T_EEvRS3_RKS2_:
-  744|    164|{
-  745|    164|    a.Serialize(os);
-  746|    164|}
+  744|    165|{
+  745|    165|    a.Serialize(os);
+  746|    165|}
 _ZNK6CTxOut9SerializeI12VectorWriterEEvRT_:
-  211|    164|    {                                                                                               \
-  212|    164|        static_assert(std::is_same_v<const cls&, decltype(*this)>, "Serialize type mismatch");      \
-  213|    164|        Ser(s, *this);                                                                              \
-  214|    164|    }                                                                                               \
+  211|    165|    {                                                                                               \
+  212|    165|        static_assert(std::is_same_v<const cls&, decltype(*this)>, "Serialize type mismatch");      \
+  213|    165|        Ser(s, *this);                                                                              \
+  214|    165|    }                                                                                               \
 _ZN6CTxOut3SerI12VectorWriterEEvRT_RKS_:
-  167|    164|    static void Ser(Stream& s, const cls& obj) { SerializationOps(obj, s, ActionSerialize{}); } \
+  167|    165|    static void Ser(Stream& s, const cls& obj) { SerializationOps(obj, s, ActionSerialize{}); } \
 _ZN15ActionSerialize16SerReadWriteManyI12VectorWriterJl7CScriptEEEvRT_DpRKT0_:
- 1004|    164|    {
- 1005|    164|        ::SerializeMany(s, args...);
- 1006|    164|    }
+ 1004|    165|    {
+ 1005|    165|        ::SerializeMany(s, args...);
+ 1006|    165|    }
 _Z13SerializeManyI12VectorWriterJl7CScriptEEvRT_DpRKT0_:
-  986|    164|{
-  987|    164|    (::Serialize(s, args), ...);
-  988|    164|}
+  986|    165|{
+  987|    165|    (::Serialize(s, args), ...);
+  988|    165|}
 _Z9SerializeI12VectorWriterEvRT_l:
-  252|    164|template <typename Stream> void Serialize(Stream& s, int64_t a)   { ser_writedata64(s, uint64_t(a)); }
+  252|    165|template <typename Stream> void Serialize(Stream& s, int64_t a)   { ser_writedata64(s, uint64_t(a)); }
 _Z15ser_writedata64I12VectorWriterEvRT_m:
-   74|    164|{
-   75|    164|    obj = htole64_internal(obj);
-   76|    164|    s.write(std::as_bytes(std::span{&obj, 1}));
-   77|    164|}
+   74|    165|{
+   75|    165|    obj = htole64_internal(obj);
+   76|    165|    s.write(std::as_bytes(std::span{&obj, 1}));
+   77|    165|}
 _Z9SerializeI12VectorWriter7CScriptQ12SerializableIT0_T_EEvRS3_RKS2_:
-  744|    164|{
-  745|    164|    a.Serialize(os);
-  746|    164|}
+  744|    165|{
+  745|    165|    a.Serialize(os);
+  746|    165|}
 _ZNK7CScript9SerializeI12VectorWriterEEvRT_:
-  211|    164|    {                                                                                               \
-  212|    164|        static_assert(std::is_same_v<const cls&, decltype(*this)>, "Serialize type mismatch");      \
-  213|    164|        Ser(s, *this);                                                                              \
-  214|    164|    }                                                                                               \
+  211|    165|    {                                                                                               \
+  212|    165|        static_assert(std::is_same_v<const cls&, decltype(*this)>, "Serialize type mismatch");      \
+  213|    165|        Ser(s, *this);                                                                              \
+  214|    165|    }                                                                                               \
 _ZN7CScript3SerI12VectorWriterEEvRT_RKS_:
-  167|    164|    static void Ser(Stream& s, const cls& obj) { SerializationOps(obj, s, ActionSerialize{}); } \
+  167|    165|    static void Ser(Stream& s, const cls& obj) { SerializationOps(obj, s, ActionSerialize{}); } \
 _ZN15ActionSerialize16SerReadWriteManyI12VectorWriterJ9prevectorILj36EhjiEEEEvRT_DpRKT0_:
- 1004|    164|    {
- 1005|    164|        ::SerializeMany(s, args...);
- 1006|    164|    }
+ 1004|    165|    {
+ 1005|    165|        ::SerializeMany(s, args...);
+ 1006|    165|    }
 _Z13SerializeManyI12VectorWriterJ9prevectorILj36EhjiEEEvRT_DpRKT0_:
-  986|    164|{
-  987|    164|    (::Serialize(s, args), ...);
-  988|    164|}
+  986|    165|{
+  987|    165|    (::Serialize(s, args), ...);
+  988|    165|}
 _Z9SerializeI12VectorWriterLj36EhEvRT_RK9prevectorIXT0_ET1_jiE:
-  802|    164|{
-  803|    164|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
-  804|    164|        WriteCompactSize(os, v.size());
-  805|    164|        if (!v.empty()) os.write(MakeByteSpan(v));
+  802|    165|{
+  803|    165|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
+  804|    165|        WriteCompactSize(os, v.size());
+  805|    165|        if (!v.empty()) os.write(MakeByteSpan(v));
   ------------------
-  |  Branch (805:13): [True: 115, False: 49]
+  |  Branch (805:13): [True: 112, False: 53]
   ------------------
   806|       |    } else {
   807|       |        Serialize(os, Using<VectorFormatter<DefaultFormatter>>(v));
   808|       |    }
-  809|    164|}
+  809|    165|}
 _Z16WriteCompactSizeI12VectorWriterEvRT_m:
-  300|    164|{
-  301|    164|    if (nSize < 253)
+  300|    165|{
+  301|    165|    if (nSize < 253)
   ------------------
-  |  Branch (301:9): [True: 164, False: 0]
+  |  Branch (301:9): [True: 165, False: 0]
   ------------------
-  302|    164|    {
-  303|    164|        ser_writedata8(os, nSize);
-  304|    164|    }
+  302|    165|    {
+  303|    165|        ser_writedata8(os, nSize);
+  304|    165|    }
   305|      0|    else if (nSize <= std::numeric_limits<uint16_t>::max())
   ------------------
   |  Branch (305:14): [True: 0, False: 0]
@@ -796,8 +796,8 @@ _Z16WriteCompactSizeI12VectorWriterEvRT_m:
   317|      0|        ser_writedata8(os, 255);
   318|      0|        ser_writedata64(os, nSize);
   319|      0|    }
-  320|    164|    return;
-  321|    164|}
+  320|    165|    return;
+  321|    165|}
 _Z9SerializeI10DataStream7WrapperIN4node18Sv2Seq255FormatterERKNSt3__16vectorI7uint256NS4_9allocatorIS6_EEEEEQ12SerializableIT0_T_EEvRSE_RKSD_:
   744|    112|{
   745|    112|    a.Serialize(os);
@@ -839,15 +839,15 @@ _Z14ser_readdata32I10DataStreamEjRT_:
    94|    224|    return le32toh_internal(obj);
    95|    224|}
 _Z6AsBaseI9prevectorILj36EhjiE7CScriptERKT_RKT0_:
-  140|    164|{
-  141|    164|    static_assert(std::is_base_of_v<Out, In>);
-  142|    164|    return x;
-  143|    164|}
+  140|    165|{
+  141|    165|    static_assert(std::is_base_of_v<Out, In>);
+  142|    165|    return x;
+  143|    165|}
 
 _Z12MakeByteSpanI7CScriptEDaRKT_:
-   85|     20|{
-   86|     20|    return std::as_bytes(std::span{v});
-   87|     20|}
+   85|     22|{
+   86|     22|    return std::as_bytes(std::span{v});
+   87|     22|}
 _Z12MakeByteSpanI7uint256EDaRKT_:
    85|    112|{
    86|    112|    return std::as_bytes(std::span{v});
@@ -857,11 +857,11 @@ _Z12MakeByteSpanINSt3__16vectorIhNS0_9allocatorIhEEEEEDaRKT_:
    86|     61|    return std::as_bytes(std::span{v});
    87|     61|}
 _Z12MakeByteSpanI9prevectorILj36EhjiEEDaRKT_:
-   85|    115|{
-   86|    115|    return std::as_bytes(std::span{v});
-   87|    115|}
+   85|    112|{
+   86|    112|    return std::as_bytes(std::span{v});
+   87|    112|}
 _Z9UCharCastPKSt4byte:
-  102|    886|inline const unsigned char* UCharCast(const std::byte* c) { return reinterpret_cast<const unsigned char*>(c); }
+  102|    884|inline const unsigned char* UCharCast(const std::byte* c) { return reinterpret_cast<const unsigned char*>(c); }
 
 _ZN10DataStreamlsIhEERS_RKT_:
   242|    224|    {
@@ -889,35 +889,35 @@ _ZN10DataStreamrsIRmEERS_OT_:
   251|    112|        return (*this);
   252|    112|    }
 _ZN12VectorWriterC2ERNSt3__16vectorIhNS0_9allocatorIhEEEEm:
-   42|    164|    VectorWriter(std::vector<unsigned char>& vchDataIn, size_t nPosIn) : vchData{vchDataIn}, nPos{nPosIn}
-   43|    164|    {
-   44|    164|        if(nPos > vchData.size())
+   42|    165|    VectorWriter(std::vector<unsigned char>& vchDataIn, size_t nPosIn) : vchData{vchDataIn}, nPos{nPosIn}
+   43|    165|    {
+   44|    165|        if(nPos > vchData.size())
   ------------------
-  |  Branch (44:12): [True: 0, False: 164]
+  |  Branch (44:12): [True: 0, False: 165]
   ------------------
    45|      0|            vchData.resize(nPos);
-   46|    164|    }
+   46|    165|    }
 _ZN12VectorWriter5writeENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-   57|    443|    {
-   58|    443|        assert(nPos <= vchData.size());
+   57|    442|    {
+   58|    442|        assert(nPos <= vchData.size());
   ------------------
-  |  Branch (58:9): [True: 443, False: 0]
+  |  Branch (58:9): [True: 442, False: 0]
   ------------------
-   59|    443|        size_t nOverwrite = std::min(src.size(), vchData.size() - nPos);
-   60|    443|        if (nOverwrite) {
+   59|    442|        size_t nOverwrite = std::min(src.size(), vchData.size() - nPos);
+   60|    442|        if (nOverwrite) {
   ------------------
-  |  Branch (60:13): [True: 0, False: 443]
+  |  Branch (60:13): [True: 0, False: 442]
   ------------------
    61|      0|            memcpy(vchData.data() + nPos, src.data(), nOverwrite);
    62|      0|        }
-   63|    443|        if (nOverwrite < src.size()) {
+   63|    442|        if (nOverwrite < src.size()) {
   ------------------
-  |  Branch (63:13): [True: 443, False: 0]
+  |  Branch (63:13): [True: 442, False: 0]
   ------------------
-   64|    443|            vchData.insert(vchData.end(), UCharCast(src.data()) + nOverwrite, UCharCast(src.data() + src.size()));
-   65|    443|        }
-   66|    443|        nPos += src.size();
-   67|    443|    }
+   64|    442|            vchData.insert(vchData.end(), UCharCast(src.data()) + nOverwrite, UCharCast(src.data() + src.size()));
+   65|    442|        }
+   66|    442|        nPos += src.size();
+   67|    442|    }
 _ZN10DataStreamlsIN4node17Sv2NewTemplateMsgEEERS_RKT_:
   242|    112|    {
   243|    112|        ::Serialize(*this, obj);
@@ -934,10 +934,10 @@ _ZN10DataStreamlsI7WrapperIN4node20Sv2Bytes255FormatterERK7CScriptEEERS_RKT_:
   244|    112|        return (*this);
   245|    112|    }
 _ZN12VectorWriterC2IJRK6CTxOutEEERNSt3__16vectorIhNS4_9allocatorIhEEEEmDpOT_:
-   52|    164|    VectorWriter(std::vector<unsigned char>& vchDataIn, size_t nPosIn, Args&&... args) : VectorWriter{vchDataIn, nPosIn}
-   53|    164|    {
-   54|    164|        ::SerializeMany(*this, std::forward<Args>(args)...);
-   55|    164|    }
+   52|    165|    VectorWriter(std::vector<unsigned char>& vchDataIn, size_t nPosIn, Args&&... args) : VectorWriter{vchDataIn, nPosIn}
+   53|    165|    {
+   54|    165|        ::SerializeMany(*this, std::forward<Args>(args)...);
+   55|    165|    }
 _ZN10DataStreamlsI7WrapperIN4node18Sv2Seq255FormatterERKNSt3__16vectorI7uint256NS4_9allocatorIS6_EEEEEEERS_RKT_:
   242|    112|    {
   243|    112|        ::Serialize(*this, obj);
@@ -1187,12 +1187,12 @@ _ZNK4node17Sv2NewTemplateMsg9SerializeI10DataStreamEEvRT_:
   ------------------
   |  Branch (426:13): [True: 61, False: 51]
   ------------------
-  427|    164|            for (const auto& output : m_coinbase_tx_outputs) {
+  427|    165|            for (const auto& output : m_coinbase_tx_outputs) {
   ------------------
-  |  Branch (427:37): [True: 164, False: 61]
+  |  Branch (427:37): [True: 165, False: 61]
   ------------------
-  428|    164|                VectorWriter{outputs_bytes, outputs_bytes.size(), output};
-  429|    164|            }
+  428|    165|                VectorWriter{outputs_bytes, outputs_bytes.size(), output};
+  429|    165|            }
   430|       |
   431|     61|            LogPrintLevel(BCLog::SV2, BCLog::Level::Trace, "Serialized %zu coinbase output(s), total size: %zu bytes\n",
   ------------------
@@ -1227,7 +1227,7 @@ _ZN4node20Sv2Bytes255Formatter3SerI10DataStream7CScriptEEvRT_RKT0_:
    49|    112|        s << static_cast<uint8_t>(v.size());
    50|    112|        if (!v.empty()) s.write(MakeByteSpan(v));
   ------------------
-  |  Branch (50:13): [True: 20, False: 92]
+  |  Branch (50:13): [True: 22, False: 90]
   ------------------
    51|    112|    }
 _ZN4node18Sv2Seq255Formatter3SerI10DataStreamNSt3__16vectorI7uint256NS3_9allocatorIS5_EEEEEEvRT_RKT0_:
@@ -1321,13 +1321,13 @@ _ZN10UniqueLockI14AnnotatedMixinINSt3__15mutexEEED2Ev:
   195|    112|    }
 
 _ZN18FuzzedDataProvider12ConsumeBytesIhEENSt3__16vectorIT_NS1_9allocatorIS3_EEEEm:
-  109|    334|std::vector<T> FuzzedDataProvider::ConsumeBytes(size_t num_bytes) {
-  110|    334|  num_bytes = std::min(num_bytes, remaining_bytes_);
-  111|    334|  return ConsumeBytes<T>(num_bytes, num_bytes);
-  112|    334|}
+  109|    335|std::vector<T> FuzzedDataProvider::ConsumeBytes(size_t num_bytes) {
+  110|    335|  num_bytes = std::min(num_bytes, remaining_bytes_);
+  111|    335|  return ConsumeBytes<T>(num_bytes, num_bytes);
+  112|    335|}
 _ZN18FuzzedDataProvider12ConsumeBytesIhEENSt3__16vectorIT_NS1_9allocatorIS3_EEEEmm:
-  353|    334|std::vector<T> FuzzedDataProvider::ConsumeBytes(size_t size, size_t num_bytes) {
-  354|    334|  static_assert(sizeof(T) == sizeof(uint8_t), "Incompatible data type.");
+  353|    335|std::vector<T> FuzzedDataProvider::ConsumeBytes(size_t size, size_t num_bytes) {
+  354|    335|  static_assert(sizeof(T) == sizeof(uint8_t), "Incompatible data type.");
   355|       |
   356|       |  // The point of using the size-based constructor below is to increase the
   357|       |  // odds of having a vector object with capacity being equal to the length.
@@ -1335,42 +1335,42 @@ _ZN18FuzzedDataProvider12ConsumeBytesIhEENSt3__16vectorIT_NS1_9allocatorIS3_EEEE
   359|       |  // libstdc++ allocate the requested number of bytes in that constructor,
   360|       |  // which seems to be a natural choice for other implementations as well.
   361|       |  // To increase the odds even more, we also call |shrink_to_fit| below.
-  362|    334|  std::vector<T> result(size);
-  363|    334|  if (size == 0) {
+  362|    335|  std::vector<T> result(size);
+  363|    335|  if (size == 0) {
   ------------------
-  |  Branch (363:7): [True: 141, False: 193]
+  |  Branch (363:7): [True: 143, False: 192]
   ------------------
-  364|    141|    if (num_bytes != 0)
+  364|    143|    if (num_bytes != 0)
   ------------------
-  |  Branch (364:9): [True: 0, False: 141]
+  |  Branch (364:9): [True: 0, False: 143]
   ------------------
   365|      0|      abort();
-  366|    141|    return result;
-  367|    141|  }
+  366|    143|    return result;
+  367|    143|  }
   368|       |
-  369|    193|  CopyAndAdvance(result.data(), num_bytes);
+  369|    192|  CopyAndAdvance(result.data(), num_bytes);
   370|       |
   371|       |  // Even though |shrink_to_fit| is also implementation specific, we expect it
   372|       |  // to provide an additional assurance in case vector's constructor allocated
   373|       |  // a buffer which is larger than the actual amount of data we put inside it.
-  374|    193|  result.shrink_to_fit();
-  375|    193|  return result;
-  376|    334|}
+  374|    192|  result.shrink_to_fit();
+  375|    192|  return result;
+  376|    335|}
 _ZN18FuzzedDataProviderC2EPKhm:
    37|    112|      : data_ptr_(data), remaining_bytes_(size) {}
 _ZN18FuzzedDataProvider15remaining_bytesEv:
-   85|    259|  size_t remaining_bytes() { return remaining_bytes_; }
+   85|    261|  size_t remaining_bytes() { return remaining_bytes_; }
 _ZN18FuzzedDataProvider7AdvanceEm:
-  344|    193|inline void FuzzedDataProvider::Advance(size_t num_bytes) {
-  345|    193|  if (num_bytes > remaining_bytes_)
+  344|    192|inline void FuzzedDataProvider::Advance(size_t num_bytes) {
+  345|    192|  if (num_bytes > remaining_bytes_)
   ------------------
-  |  Branch (345:7): [True: 0, False: 193]
+  |  Branch (345:7): [True: 0, False: 192]
   ------------------
   346|      0|    abort();
   347|       |
-  348|    193|  data_ptr_ += num_bytes;
-  349|    193|  remaining_bytes_ -= num_bytes;
-  350|    193|}
+  348|    192|  data_ptr_ += num_bytes;
+  349|    192|  remaining_bytes_ -= num_bytes;
+  350|    192|}
 _ZN18FuzzedDataProvider11ConsumeBoolEv:
   289|    112|inline bool FuzzedDataProvider::ConsumeBool() {
   290|    112|  return 1 & ConsumeIntegral<uint8_t>();
@@ -1426,34 +1426,34 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeIhEET_S1_S1_:
   234|    112|  return static_cast<T>(static_cast<uint64_t>(min) + result);
   235|    112|}
 _ZN18FuzzedDataProvider14CopyAndAdvanceEPvm:
-  339|    193|                                               size_t num_bytes) {
-  340|    193|  std::memcpy(destination, data_ptr_, num_bytes);
-  341|    193|  Advance(num_bytes);
-  342|    193|}
+  339|    192|                                               size_t num_bytes) {
+  340|    192|  std::memcpy(destination, data_ptr_, num_bytes);
+  341|    192|  Advance(num_bytes);
+  342|    192|}
 _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
-  205|    612|T FuzzedDataProvider::ConsumeIntegralInRange(T min, T max) {
-  206|    612|  static_assert(std::is_integral_v<T>, "An integral type is required.");
-  207|    612|  static_assert(sizeof(T) <= sizeof(uint64_t), "Unsupported integral type.");
+  205|    613|T FuzzedDataProvider::ConsumeIntegralInRange(T min, T max) {
+  206|    613|  static_assert(std::is_integral_v<T>, "An integral type is required.");
+  207|    613|  static_assert(sizeof(T) <= sizeof(uint64_t), "Unsupported integral type.");
   208|       |
-  209|    612|  if (min > max)
+  209|    613|  if (min > max)
   ------------------
-  |  Branch (209:7): [True: 0, False: 612]
+  |  Branch (209:7): [True: 0, False: 613]
   ------------------
   210|      0|    abort();
   211|       |
   212|       |  // Use the biggest type possible to hold the range and the result.
-  213|    612|  uint64_t range = static_cast<uint64_t>(max) - static_cast<uint64_t>(min);
-  214|    612|  uint64_t result = 0;
-  215|    612|  size_t offset = 0;
+  213|    613|  uint64_t range = static_cast<uint64_t>(max) - static_cast<uint64_t>(min);
+  214|    613|  uint64_t result = 0;
+  215|    613|  size_t offset = 0;
   216|       |
   217|  2.36k|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
   ------------------
   |  Branch (217:10): [True: 2.18k, False: 184]
-  |  Branch (217:43): [True: 1.93k, False: 250]
+  |  Branch (217:43): [True: 1.93k, False: 249]
   ------------------
   218|  1.93k|         remaining_bytes_ != 0) {
   ------------------
-  |  Branch (218:10): [True: 1.75k, False: 178]
+  |  Branch (218:10): [True: 1.75k, False: 180]
   ------------------
   219|       |    // Pull bytes off the end of the seed data. Experimentally, this seems to
   220|       |    // allow the fuzzer to more easily explore the input space. This makes
@@ -1467,14 +1467,14 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
   228|  1.75k|  }
   229|       |
   230|       |  // Avoid division by 0, in case |range + 1| results in overflow.
-  231|    612|  if (range != std::numeric_limits<decltype(range)>::max())
+  231|    613|  if (range != std::numeric_limits<decltype(range)>::max())
   ------------------
-  |  Branch (231:7): [True: 388, False: 224]
+  |  Branch (231:7): [True: 389, False: 224]
   ------------------
-  232|    388|    result = result % (range + 1);
+  232|    389|    result = result % (range + 1);
   233|       |
-  234|    612|  return static_cast<T>(static_cast<uint64_t>(min) + result);
-  235|    612|}
+  234|    613|  return static_cast<T>(static_cast<uint64_t>(min) + result);
+  235|    613|}
 _ZN18FuzzedDataProvider22ConsumeIntegralInRangeIjEET_S1_S1_:
   205|    560|T FuzzedDataProvider::ConsumeIntegralInRange(T min, T max) {
   206|    560|  static_assert(std::is_integral_v<T>, "An integral type is required.");
@@ -1531,34 +1531,34 @@ _ZN18FuzzedDataProvider15ConsumeIntegralImEET_v:
   197|    224|                                std::numeric_limits<T>::max());
   198|    224|}
 _ZN18FuzzedDataProvider15ConsumeIntegralIlEET_v:
-  195|    164|template <typename T> T FuzzedDataProvider::ConsumeIntegral() {
-  196|    164|  return ConsumeIntegralInRange(std::numeric_limits<T>::min(),
-  197|    164|                                std::numeric_limits<T>::max());
-  198|    164|}
+  195|    165|template <typename T> T FuzzedDataProvider::ConsumeIntegral() {
+  196|    165|  return ConsumeIntegralInRange(std::numeric_limits<T>::min(),
+  197|    165|                                std::numeric_limits<T>::max());
+  198|    165|}
 _ZN18FuzzedDataProvider22ConsumeIntegralInRangeIlEET_S1_S1_:
-  205|    164|T FuzzedDataProvider::ConsumeIntegralInRange(T min, T max) {
-  206|    164|  static_assert(std::is_integral_v<T>, "An integral type is required.");
-  207|    164|  static_assert(sizeof(T) <= sizeof(uint64_t), "Unsupported integral type.");
+  205|    165|T FuzzedDataProvider::ConsumeIntegralInRange(T min, T max) {
+  206|    165|  static_assert(std::is_integral_v<T>, "An integral type is required.");
+  207|    165|  static_assert(sizeof(T) <= sizeof(uint64_t), "Unsupported integral type.");
   208|       |
-  209|    164|  if (min > max)
+  209|    165|  if (min > max)
   ------------------
-  |  Branch (209:7): [True: 0, False: 164]
+  |  Branch (209:7): [True: 0, False: 165]
   ------------------
   210|      0|    abort();
   211|       |
   212|       |  // Use the biggest type possible to hold the range and the result.
-  213|    164|  uint64_t range = static_cast<uint64_t>(max) - static_cast<uint64_t>(min);
-  214|    164|  uint64_t result = 0;
-  215|    164|  size_t offset = 0;
+  213|    165|  uint64_t range = static_cast<uint64_t>(max) - static_cast<uint64_t>(min);
+  214|    165|  uint64_t result = 0;
+  215|    165|  size_t offset = 0;
   216|       |
-  217|  1.32k|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
+  217|  1.31k|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
   ------------------
-  |  Branch (217:10): [True: 1.18k, False: 141]
-  |  Branch (217:43): [True: 1.18k, False: 0]
+  |  Branch (217:10): [True: 1.17k, False: 140]
+  |  Branch (217:43): [True: 1.17k, False: 0]
   ------------------
-  218|  1.18k|         remaining_bytes_ != 0) {
+  218|  1.17k|         remaining_bytes_ != 0) {
   ------------------
-  |  Branch (218:10): [True: 1.15k, False: 23]
+  |  Branch (218:10): [True: 1.15k, False: 25]
   ------------------
   219|       |    // Pull bytes off the end of the seed data. Experimentally, this seems to
   220|       |    // allow the fuzzer to more easily explore the input space. This makes
@@ -1572,14 +1572,14 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeIlEET_S1_S1_:
   228|  1.15k|  }
   229|       |
   230|       |  // Avoid division by 0, in case |range + 1| results in overflow.
-  231|    164|  if (range != std::numeric_limits<decltype(range)>::max())
+  231|    165|  if (range != std::numeric_limits<decltype(range)>::max())
   ------------------
-  |  Branch (231:7): [True: 0, False: 164]
+  |  Branch (231:7): [True: 0, False: 165]
   ------------------
   232|      0|    result = result % (range + 1);
   233|       |
-  234|    164|  return static_cast<T>(static_cast<uint64_t>(min) + result);
-  235|    164|}
+  234|    165|  return static_cast<T>(static_cast<uint64_t>(min) + result);
+  235|    165|}
 
 _ZN12CheckGlobalsC2Ev:
    56|    112|CheckGlobals::CheckGlobals() : m_impl(std::make_unique<CheckGlobalsImpl>()) {}
@@ -1680,17 +1680,17 @@ _Z28sv2_new_template_fuzz_targetNSt3__14spanIKhLm18446744073709551615EEE:
   441|       |    // Generate a small number of coinbase outputs
   442|    112|    uint32_t num_outputs = provider.ConsumeIntegralInRange<uint32_t>(0, 4);
   443|    112|    msg.m_coinbase_tx_outputs_count = num_outputs;
-  444|    276|    for (uint32_t i = 0; i < num_outputs && provider.remaining_bytes() > 0; i++) {
+  444|    277|    for (uint32_t i = 0; i < num_outputs && provider.remaining_bytes() > 0; i++) {
   ------------------
-  |  Branch (444:26): [True: 190, False: 86]
-  |  Branch (444:45): [True: 164, False: 26]
+  |  Branch (444:26): [True: 192, False: 85]
+  |  Branch (444:45): [True: 165, False: 27]
   ------------------
-  445|    164|        CAmount value = provider.ConsumeIntegral<int64_t>();
-  446|    164|        size_t script_len = provider.ConsumeIntegralInRange<size_t>(0, 100);
-  447|    164|        auto script_bytes = provider.ConsumeBytes<uint8_t>(script_len);
-  448|    164|        CScript script(script_bytes.begin(), script_bytes.end());
-  449|    164|        msg.m_coinbase_tx_outputs.emplace_back(value, script);
-  450|    164|    }
+  445|    165|        CAmount value = provider.ConsumeIntegral<int64_t>();
+  446|    165|        size_t script_len = provider.ConsumeIntegralInRange<size_t>(0, 100);
+  447|    165|        auto script_bytes = provider.ConsumeBytes<uint8_t>(script_len);
+  448|    165|        CScript script(script_bytes.begin(), script_bytes.end());
+  449|    165|        msg.m_coinbase_tx_outputs.emplace_back(value, script);
+  450|    165|    }
   451|       |    // Ensure count matches actual vector size
   452|    112|    msg.m_coinbase_tx_outputs_count = static_cast<uint32_t>(msg.m_coinbase_tx_outputs.size());
   453|       |
