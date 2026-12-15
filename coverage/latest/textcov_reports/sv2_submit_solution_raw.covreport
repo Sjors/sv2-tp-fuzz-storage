@@ -21,84 +21,84 @@ _ZN11ArgsManager9ClearArgsEv:
   450|      2|}
 
 _Z16le64toh_internalm:
-   69|    658|{
+   69|    461|{
    70|       |    if constexpr (std::endian::native == std::endian::big) return internal_bswap_64(little_endian_64bits);
-   71|    658|        else return little_endian_64bits;
-   72|    658|}
+   71|    461|        else return little_endian_64bits;
+   72|    461|}
 _Z16le16toh_internalt:
-   29|    117|{
+   29|    112|{
    30|       |    if constexpr (std::endian::native == std::endian::big) return internal_bswap_16(little_endian_16bits);
-   31|    117|        else return little_endian_16bits;
-   32|    117|}
+   31|    112|        else return little_endian_16bits;
+   32|    112|}
 _Z16le32toh_internalj:
-   49|  1.90k|{
+   49|  1.75k|{
    50|       |    if constexpr (std::endian::native == std::endian::big) return internal_bswap_32(little_endian_32bits);
-   51|  1.90k|        else return little_endian_32bits;
-   52|  1.90k|}
+   51|  1.75k|        else return little_endian_32bits;
+   52|  1.75k|}
 
 _ZN15ChaCha20Aligned6SetKeyENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-   26|    116|{
-   27|    116|    assert(key.size() == KEYLEN);
+   26|    107|{
+   27|    107|    assert(key.size() == KEYLEN);
   ------------------
-  |  Branch (27:5): [True: 116, False: 0]
+  |  Branch (27:5): [True: 107, False: 0]
   ------------------
-   28|    116|    input[0] = ReadLE32(key.data() + 0);
-   29|    116|    input[1] = ReadLE32(key.data() + 4);
-   30|    116|    input[2] = ReadLE32(key.data() + 8);
-   31|    116|    input[3] = ReadLE32(key.data() + 12);
-   32|    116|    input[4] = ReadLE32(key.data() + 16);
-   33|    116|    input[5] = ReadLE32(key.data() + 20);
-   34|    116|    input[6] = ReadLE32(key.data() + 24);
-   35|    116|    input[7] = ReadLE32(key.data() + 28);
-   36|    116|    input[8] = 0;
-   37|    116|    input[9] = 0;
-   38|    116|    input[10] = 0;
-   39|    116|    input[11] = 0;
-   40|    116|}
+   28|    107|    input[0] = ReadLE32(key.data() + 0);
+   29|    107|    input[1] = ReadLE32(key.data() + 4);
+   30|    107|    input[2] = ReadLE32(key.data() + 8);
+   31|    107|    input[3] = ReadLE32(key.data() + 12);
+   32|    107|    input[4] = ReadLE32(key.data() + 16);
+   33|    107|    input[5] = ReadLE32(key.data() + 20);
+   34|    107|    input[6] = ReadLE32(key.data() + 24);
+   35|    107|    input[7] = ReadLE32(key.data() + 28);
+   36|    107|    input[8] = 0;
+   37|    107|    input[9] = 0;
+   38|    107|    input[10] = 0;
+   39|    107|    input[11] = 0;
+   40|    107|}
 _ZN15ChaCha20AlignedD2Ev:
-   43|    120|{
-   44|    120|    memory_cleanse(input, sizeof(input));
-   45|    120|}
+   43|    111|{
+   44|    111|    memory_cleanse(input, sizeof(input));
+   45|    111|}
 _ZN15ChaCha20AlignedC2ENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-   48|    116|{
-   49|    116|    SetKey(key);
-   50|    116|}
+   48|    107|{
+   49|    107|    SetKey(key);
+   50|    107|}
 _ZN8ChaCha20D2Ev:
-  333|    120|{
-  334|    120|    memory_cleanse(m_buffer.data(), m_buffer.size());
-  335|    120|}
+  333|    111|{
+  334|    111|    memory_cleanse(m_buffer.data(), m_buffer.size());
+  335|    111|}
 
 _ZN8ChaCha20C2ENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-   92|    116|    ChaCha20(std::span<const std::byte> key) noexcept : m_aligned(key) {}
+   92|    107|    ChaCha20(std::span<const std::byte> key) noexcept : m_aligned(key) {}
 
 _Z8ReadLE32ITk8ByteTypeSt4byteEjPKT_:
-   28|    928|{
-   29|    928|    uint32_t x;
-   30|    928|    memcpy(&x, ptr, 4);
-   31|    928|    return le32toh_internal(x);
-   32|    928|}
+   28|    856|{
+   29|    856|    uint32_t x;
+   30|    856|    memcpy(&x, ptr, 4);
+   31|    856|    return le32toh_internal(x);
+   32|    856|}
 
 _Z6HexStrNSt3__14spanIKhLm18446744073709551615EEE:
-   30|    116|{
-   31|    116|    std::string rv(s.size() * 2, '\0');
-   32|    116|    static constexpr auto byte_to_hex = CreateByteToHexMap();
-   33|    116|    static_assert(sizeof(byte_to_hex) == 512);
+   30|    107|{
+   31|    107|    std::string rv(s.size() * 2, '\0');
+   32|    107|    static constexpr auto byte_to_hex = CreateByteToHexMap();
+   33|    107|    static_assert(sizeof(byte_to_hex) == 512);
    34|       |
-   35|    116|    char* it = rv.data();
-   36|  3.71k|    for (uint8_t v : s) {
+   35|    107|    char* it = rv.data();
+   36|  3.42k|    for (uint8_t v : s) {
   ------------------
-  |  Branch (36:20): [True: 3.71k, False: 116]
+  |  Branch (36:20): [True: 3.42k, False: 107]
   ------------------
-   37|  3.71k|        std::memcpy(it, byte_to_hex[v].data(), 2);
-   38|  3.71k|        it += 2;
-   39|  3.71k|    }
+   37|  3.42k|        std::memcpy(it, byte_to_hex[v].data(), 2);
+   38|  3.42k|        it += 2;
+   39|  3.42k|    }
    40|       |
-   41|    116|    assert(it == rv.data() + rv.size());
+   41|    107|    assert(it == rv.data() + rv.size());
   ------------------
-  |  Branch (41:5): [True: 116, False: 0]
+  |  Branch (41:5): [True: 107, False: 0]
   ------------------
-   42|    116|    return rv;
-   43|    116|}
+   42|    107|    return rv;
+   43|    107|}
 
 _ZN11ECC_ContextD2Ev:
   482|      2|{
@@ -118,7 +118,7 @@ key.cpp:_ZL8ECC_Stopv:
   474|      2|}
 
 _Z11LogInstancev:
-   27|    118|{
+   27|    109|{
    28|       |/**
    29|       | * NOTE: the logger instances is leaked on exit. This is ugly, but will be
    30|       | * cleaned up by the OS/libc. Defining a logger as a global object doesn't work
@@ -134,9 +134,9 @@ _Z11LogInstancev:
    40|       | * This method of initialization was originally introduced in
    41|       | * ee3374234c60aba2cc4c5cd5cac1c0aefc2d817c.
    42|       | */
-   43|    118|    static BCLog::Logger* g_logger{new BCLog::Logger()};
-   44|    118|    return *g_logger;
-   45|    118|}
+   43|    109|    static BCLog::Logger* g_logger{new BCLog::Logger()};
+   44|    109|    return *g_logger;
+   45|    109|}
 _ZN5BCLog6Logger20DisconnectTestLoggerEv:
    99|      2|{
   100|      2|    StdLockGuard scoped_lock(m_cs);
@@ -154,21 +154,21 @@ _ZN5BCLog6Logger20DisconnectTestLoggerEv:
   109|      2|}
 
 _ZNK5BCLog6Logger7EnabledEv:
-  131|    116|        {
-  132|    116|            StdLockGuard scoped_lock(m_cs);
-  133|    116|            return m_buffering || m_print_to_console || m_print_to_file || !m_print_callbacks.empty();
+  131|    107|        {
+  132|    107|            StdLockGuard scoped_lock(m_cs);
+  133|    107|            return m_buffering || m_print_to_console || m_print_to_file || !m_print_callbacks.empty();
   ------------------
-  |  Branch (133:20): [True: 0, False: 116]
-  |  Branch (133:35): [True: 0, False: 116]
-  |  Branch (133:57): [True: 0, False: 116]
-  |  Branch (133:76): [True: 0, False: 116]
+  |  Branch (133:20): [True: 0, False: 107]
+  |  Branch (133:35): [True: 0, False: 107]
+  |  Branch (133:57): [True: 0, False: 107]
+  |  Branch (133:76): [True: 0, False: 107]
   ------------------
-  134|    116|        }
+  134|    107|        }
 _Z22LogPrintFormatInternalIJPKcNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEvONS2_15source_locationEN5BCLog8LogFlagsENSB_5LevelEN4util21ConstevalFormatStringIXsZT_EEEDpRKT_:
-  224|    116|{
-  225|    116|    if (LogInstance().Enabled()) {
+  224|    107|{
+  225|    107|    if (LogInstance().Enabled()) {
   ------------------
-  |  Branch (225:9): [True: 0, False: 116]
+  |  Branch (225:9): [True: 0, False: 107]
   ------------------
   226|      0|        std::string log_msg;
   227|      0|        try {
@@ -178,57 +178,57 @@ _Z22LogPrintFormatInternalIJPKcNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9
   231|      0|        }
   232|      0|        LogInstance().LogPrintStr(log_msg, std::move(source_loc), flag, level);
   233|      0|    }
-  234|    116|}
+  234|    107|}
 
 _ZN9prevectorILj36EhjiE20resize_uninitializedEj:
-  357|    556|    inline void resize_uninitialized(size_type new_size) {
+  357|    396|    inline void resize_uninitialized(size_type new_size) {
   358|       |        // resize_uninitialized changes the size of the prevector but does not initialize it.
   359|       |        // If size < new_size, the added elements must be initialized explicitly.
-  360|    556|        if (capacity() < new_size) {
+  360|    396|        if (capacity() < new_size) {
   ------------------
-  |  Branch (360:13): [True: 259, False: 297]
+  |  Branch (360:13): [True: 147, False: 249]
   ------------------
-  361|    259|            change_capacity(new_size);
-  362|    259|            _size += new_size - size();
-  363|    259|            return;
-  364|    259|        }
-  365|    297|        if (new_size < size()) {
+  361|    147|            change_capacity(new_size);
+  362|    147|            _size += new_size - size();
+  363|    147|            return;
+  364|    147|        }
+  365|    249|        if (new_size < size()) {
   ------------------
-  |  Branch (365:13): [True: 0, False: 297]
+  |  Branch (365:13): [True: 0, False: 249]
   ------------------
   366|      0|            erase(item_ptr(new_size), end());
-  367|    297|        } else {
-  368|    297|            _size += new_size - size();
-  369|    297|        }
-  370|    297|    }
+  367|    249|        } else {
+  368|    249|            _size += new_size - size();
+  369|    249|        }
+  370|    249|    }
 _ZN9prevectorILj36EhjiEixEj:
-  276|    556|    T& operator[](size_type pos) {
-  277|    556|        return *item_ptr(pos);
-  278|    556|    }
+  276|    396|    T& operator[](size_type pos) {
+  277|    396|        return *item_ptr(pos);
+  278|    396|    }
 _ZN9prevectorILj36EhjiE13shrink_to_fitEv:
-  307|    548|    void shrink_to_fit() {
-  308|    548|        change_capacity(size());
-  309|    548|    }
+  307|    358|    void shrink_to_fit() {
+  308|    358|        change_capacity(size());
+  309|    358|    }
 _ZN9prevectorILj36EhjiE8item_ptrEi:
-  167|    556|    T* item_ptr(difference_type pos) { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
+  167|    396|    T* item_ptr(difference_type pos) { return is_direct() ? direct_ptr(pos) : indirect_ptr(pos); }
   ------------------
-  |  Branch (167:47): [True: 297, False: 259]
+  |  Branch (167:47): [True: 249, False: 147]
   ------------------
 _ZNK9prevectorILj36EhjiE9is_directEv:
-  134|  5.77k|    bool is_direct() const { return _size <= N; }
+  134|  4.04k|    bool is_direct() const { return _size <= N; }
 _ZN9prevectorILj36EhjiE10direct_ptrEi:
-  130|    556|    T* direct_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.direct) + pos; }
+  130|    396|    T* direct_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.direct) + pos; }
 _ZN9prevectorILj36EhjiE12indirect_ptrEi:
-  132|    259|    T* indirect_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.indirect_contents.indirect) + pos; }
+  132|    147|    T* indirect_ptr(difference_type pos) { return reinterpret_cast<T*>(_union.indirect_contents.indirect) + pos; }
 _ZN9prevectorILj36EhjiE15change_capacityEj:
-  136|    807|    void change_capacity(size_type new_capacity) {
-  137|    807|        if (new_capacity <= N) {
+  136|    505|    void change_capacity(size_type new_capacity) {
+  137|    505|        if (new_capacity <= N) {
   ------------------
-  |  Branch (137:13): [True: 548, False: 259]
+  |  Branch (137:13): [True: 358, False: 147]
   ------------------
-  138|    548|            if (!is_direct()) {
+  138|    358|            if (!is_direct()) {
   ------------------
-  |  Branch (138:17): [True: 0, False: 548]
+  |  Branch (138:17): [True: 0, False: 358]
   ------------------
   139|      0|                T* indirect = indirect_ptr(0);
   140|      0|                T* src = indirect;
@@ -237,10 +237,10 @@ _ZN9prevectorILj36EhjiE15change_capacityEj:
   143|      0|                free(indirect);
   144|      0|                _size -= N + 1;
   145|      0|            }
-  146|    548|        } else {
-  147|    259|            if (!is_direct()) {
+  146|    358|        } else {
+  147|    147|            if (!is_direct()) {
   ------------------
-  |  Branch (147:17): [True: 0, False: 259]
+  |  Branch (147:17): [True: 0, False: 147]
   ------------------
   148|       |                /* FIXME: Because malloc/realloc here won't call new_handler if allocation fails, assert
   149|       |                    success. These should instead use an allocator or new/delete so that handlers
@@ -251,43 +251,43 @@ _ZN9prevectorILj36EhjiE15change_capacityEj:
   |  Branch (152:17): [True: 0, False: 0]
   ------------------
   153|      0|                _union.indirect_contents.capacity = new_capacity;
-  154|    259|            } else {
-  155|    259|                char* new_indirect = static_cast<char*>(malloc(((size_t)sizeof(T)) * new_capacity));
-  156|    259|                assert(new_indirect);
+  154|    147|            } else {
+  155|    147|                char* new_indirect = static_cast<char*>(malloc(((size_t)sizeof(T)) * new_capacity));
+  156|    147|                assert(new_indirect);
   ------------------
-  |  Branch (156:17): [True: 259, False: 0]
+  |  Branch (156:17): [True: 147, False: 0]
   ------------------
-  157|    259|                T* src = direct_ptr(0);
-  158|    259|                T* dst = reinterpret_cast<T*>(new_indirect);
-  159|    259|                memcpy(dst, src, size() * sizeof(T));
-  160|    259|                _union.indirect_contents.indirect = new_indirect;
-  161|    259|                _union.indirect_contents.capacity = new_capacity;
-  162|    259|                _size += N + 1;
-  163|    259|            }
-  164|    259|        }
-  165|    807|    }
+  157|    147|                T* src = direct_ptr(0);
+  158|    147|                T* dst = reinterpret_cast<T*>(new_indirect);
+  159|    147|                memcpy(dst, src, size() * sizeof(T));
+  160|    147|                _union.indirect_contents.indirect = new_indirect;
+  161|    147|                _union.indirect_contents.capacity = new_capacity;
+  162|    147|                _size += N + 1;
+  163|    147|            }
+  164|    147|        }
+  165|    505|    }
 _ZNK9prevectorILj36EhjiE4sizeEv:
-  255|  3.02k|    size_type size() const {
-  256|  3.02k|        return is_direct() ? _size : _size - N - 1;
+  255|  2.12k|    size_type size() const {
+  256|  2.12k|        return is_direct() ? _size : _size - N - 1;
   ------------------
-  |  Branch (256:16): [True: 2.76k, False: 259]
+  |  Branch (256:16): [True: 1.97k, False: 147]
   ------------------
-  257|  3.02k|    }
+  257|  2.12k|    }
 _ZN9prevectorILj36EhjiEC2Ev:
-  204|    828|    prevector() = default;
+  204|    623|    prevector() = default;
 _ZN9prevectorILj36EhjiE5clearEv:
-  311|  1.36k|    void clear() {
-  312|  1.36k|        resize(0);
-  313|  1.36k|    }
+  311|    972|    void clear() {
+  312|    972|        resize(0);
+  313|    972|    }
 _ZN9prevectorILj36EhjiE6resizeEj:
-  284|  1.36k|    void resize(size_type new_size) {
-  285|  1.36k|        size_type cur_size = size();
-  286|  1.36k|        if (cur_size == new_size) {
+  284|    972|    void resize(size_type new_size) {
+  285|    972|        size_type cur_size = size();
+  286|    972|        if (cur_size == new_size) {
   ------------------
-  |  Branch (286:13): [True: 1.36k, False: 0]
+  |  Branch (286:13): [True: 972, False: 0]
   ------------------
-  287|  1.36k|            return;
-  288|  1.36k|        }
+  287|    972|            return;
+  288|    972|        }
   289|      0|        if (cur_size > new_size) {
   ------------------
   |  Branch (289:13): [True: 0, False: 0]
@@ -306,191 +306,191 @@ _ZN9prevectorILj36EhjiE6resizeEj:
   298|      0|        _size += increase;
   299|      0|    }
 _ZNK9prevectorILj36EhjiE8capacityEv:
-  268|    556|    size_t capacity() const {
-  269|    556|        if (is_direct()) {
+  268|    396|    size_t capacity() const {
+  269|    396|        if (is_direct()) {
   ------------------
-  |  Branch (269:13): [True: 556, False: 0]
+  |  Branch (269:13): [True: 396, False: 0]
   ------------------
-  270|    556|            return N;
-  271|    556|        } else {
+  270|    396|            return N;
+  271|    396|        } else {
   272|      0|            return _union.indirect_contents.capacity;
   273|      0|        }
-  274|    556|    }
+  274|    396|    }
 _ZN9prevectorILj36EhjiED2Ev:
-  430|    828|    ~prevector() {
-  431|    828|        if (!is_direct()) {
+  430|    623|    ~prevector() {
+  431|    623|        if (!is_direct()) {
   ------------------
-  |  Branch (431:13): [True: 259, False: 569]
+  |  Branch (431:13): [True: 147, False: 476]
   ------------------
-  432|    259|            free(_union.indirect_contents.indirect);
-  433|    259|            _union.indirect_contents.indirect = nullptr;
-  434|    259|        }
-  435|    828|    }
+  432|    147|            free(_union.indirect_contents.indirect);
+  433|    147|            _union.indirect_contents.indirect = nullptr;
+  434|    147|        }
+  435|    623|    }
 
 _ZN19CMutableTransactionC2Ev:
-   66|    116|CMutableTransaction::CMutableTransaction() : version{CTransaction::CURRENT_VERSION}, nLockTime{0} {}
+   66|    107|CMutableTransaction::CMutableTransaction() : version{CTransaction::CURRENT_VERSION}, nLockTime{0} {}
 
 _ZN19CMutableTransaction11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  393|     96|    inline void Unserialize(Stream& s) {
-  394|     96|        UnserializeTransaction(*this, s, s.template GetParams<TransactionSerParams>());
-  395|     96|    }
+  393|     87|    inline void Unserialize(Stream& s) {
+  394|     87|        UnserializeTransaction(*this, s, s.template GetParams<TransactionSerParams>());
+  395|     87|    }
 _Z22UnserializeTransactionI12ParamsStreamIR10SpanReader20TransactionSerParamsE19CMutableTransactionEvRT0_RT_RKS3_:
-  217|     96|{
-  218|     96|    const bool fAllowWitness = params.allow_witness;
+  217|     87|{
+  218|     87|    const bool fAllowWitness = params.allow_witness;
   219|       |
-  220|     96|    s >> tx.version;
-  221|     96|    unsigned char flags = 0;
-  222|     96|    tx.vin.clear();
-  223|     96|    tx.vout.clear();
+  220|     87|    s >> tx.version;
+  221|     87|    unsigned char flags = 0;
+  222|     87|    tx.vin.clear();
+  223|     87|    tx.vout.clear();
   224|       |    /* Try to read the vin. In case the dummy is there, this will be read as an empty vector. */
-  225|     96|    s >> tx.vin;
-  226|     96|    if (tx.vin.size() == 0 && fAllowWitness) {
+  225|     87|    s >> tx.vin;
+  226|     87|    if (tx.vin.size() == 0 && fAllowWitness) {
   ------------------
-  |  Branch (226:9): [True: 47, False: 49]
-  |  Branch (226:31): [True: 47, False: 0]
+  |  Branch (226:9): [True: 42, False: 45]
+  |  Branch (226:31): [True: 42, False: 0]
   ------------------
   227|       |        /* We read a dummy or an empty vin. */
-  228|     47|        s >> flags;
-  229|     47|        if (flags != 0) {
+  228|     42|        s >> flags;
+  229|     42|        if (flags != 0) {
   ------------------
-  |  Branch (229:13): [True: 43, False: 4]
+  |  Branch (229:13): [True: 38, False: 4]
   ------------------
-  230|     43|            s >> tx.vin;
-  231|     43|            s >> tx.vout;
-  232|     43|        }
-  233|     49|    } else {
+  230|     38|            s >> tx.vin;
+  231|     38|            s >> tx.vout;
+  232|     38|        }
+  233|     45|    } else {
   234|       |        /* We read a non-empty vin. Assume a normal vout follows. */
-  235|     49|        s >> tx.vout;
-  236|     49|    }
-  237|     96|    if ((flags & 1) && fAllowWitness) {
+  235|     45|        s >> tx.vout;
+  236|     45|    }
+  237|     87|    if ((flags & 1) && fAllowWitness) {
   ------------------
-  |  Branch (237:9): [True: 37, False: 59]
-  |  Branch (237:24): [True: 37, False: 0]
+  |  Branch (237:9): [True: 32, False: 55]
+  |  Branch (237:24): [True: 32, False: 0]
   ------------------
   238|       |        /* The witness flag is present, and we support witnesses. */
-  239|     37|        flags ^= 1;
-  240|    122|        for (size_t i = 0; i < tx.vin.size(); i++) {
+  239|     32|        flags ^= 1;
+  240|    124|        for (size_t i = 0; i < tx.vin.size(); i++) {
   ------------------
-  |  Branch (240:28): [True: 85, False: 37]
+  |  Branch (240:28): [True: 92, False: 32]
   ------------------
-  241|     85|            s >> tx.vin[i].scriptWitness.stack;
-  242|     85|        }
-  243|     37|        if (!tx.HasWitness()) {
+  241|     92|            s >> tx.vin[i].scriptWitness.stack;
+  242|     92|        }
+  243|     32|        if (!tx.HasWitness()) {
   ------------------
-  |  Branch (243:13): [True: 6, False: 31]
+  |  Branch (243:13): [True: 5, False: 27]
   ------------------
   244|       |            /* It's illegal to encode witnesses when all witness stacks are empty. */
-  245|      6|            throw std::ios_base::failure("Superfluous witness record");
-  246|      6|        }
-  247|     37|    }
-  248|     90|    if (flags) {
+  245|      5|            throw std::ios_base::failure("Superfluous witness record");
+  246|      5|        }
+  247|     32|    }
+  248|     82|    if (flags) {
   ------------------
-  |  Branch (248:9): [True: 2, False: 88]
+  |  Branch (248:9): [True: 5, False: 77]
   ------------------
   249|       |        /* Unknown flag in the serialization */
-  250|      2|        throw std::ios_base::failure("Unknown transaction optional data");
-  251|      2|    }
-  252|     88|    s >> tx.nLockTime;
-  253|     88|}
+  250|      5|        throw std::ios_base::failure("Unknown transaction optional data");
+  251|      5|    }
+  252|     77|    s >> tx.nLockTime;
+  253|     77|}
 _ZN5CTxInC2Ev:
-  122|    280|    {
-  123|    280|        nSequence = SEQUENCE_FINAL;
-  124|    280|    }
+  122|    265|    {
+  123|    265|        nSequence = SEQUENCE_FINAL;
+  124|    265|    }
 _ZN5CTxIn16SerializationOpsI12ParamsStreamIR10SpanReader20TransactionSerParamsES_17ActionUnserializeEEvRT0_RT_T1_:
-  129|    280|    SERIALIZE_METHODS(CTxIn, obj) { READWRITE(obj.prevout, obj.scriptSig, obj.nSequence); }
+  129|    265|    SERIALIZE_METHODS(CTxIn, obj) { READWRITE(obj.prevout, obj.scriptSig, obj.nSequence); }
   ------------------
-  |  |  145|    280|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    265|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 _ZN9COutPoint16SerializationOpsI12ParamsStreamIR10SpanReader20TransactionSerParamsES_17ActionUnserializeEEvRT0_RT_T1_:
-   39|    280|    SERIALIZE_METHODS(COutPoint, obj) { READWRITE(obj.hash, obj.n); }
+   39|    265|    SERIALIZE_METHODS(COutPoint, obj) { READWRITE(obj.hash, obj.n); }
   ------------------
-  |  |  145|    280|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    265|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 _ZN6CTxOutC2Ev:
-  156|    548|    {
-  157|    548|        SetNull();
-  158|    548|    }
+  156|    358|    {
+  157|    358|        SetNull();
+  158|    358|    }
 _ZN6CTxOut7SetNullEv:
-  165|    548|    {
-  166|    548|        nValue = -1;
-  167|    548|        scriptPubKey.clear();
-  168|    548|    }
+  165|    358|    {
+  166|    358|        nValue = -1;
+  167|    358|        scriptPubKey.clear();
+  168|    358|    }
 _ZN6CTxOut16SerializationOpsI12ParamsStreamIR10SpanReader20TransactionSerParamsES_17ActionUnserializeEEvRT0_RT_T1_:
-  162|    548|    SERIALIZE_METHODS(CTxOut, obj) { READWRITE(obj.nValue, obj.scriptPubKey); }
+  162|    358|    SERIALIZE_METHODS(CTxOut, obj) { READWRITE(obj.nValue, obj.scriptPubKey); }
   ------------------
-  |  |  145|    548|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    358|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 _ZN9COutPointC2Ev:
-   36|    280|    COutPoint(): n(NULL_INDEX) { }
+   36|    265|    COutPoint(): n(NULL_INDEX) { }
 _ZNK19CMutableTransaction10HasWitnessEv:
   413|     14|    {
-  414|     39|        for (size_t i = 0; i < vin.size(); i++) {
+  414|     36|        for (size_t i = 0; i < vin.size(); i++) {
   ------------------
-  |  Branch (414:28): [True: 33, False: 6]
+  |  Branch (414:28): [True: 31, False: 5]
   ------------------
-  415|     33|            if (!vin[i].scriptWitness.IsNull()) {
+  415|     31|            if (!vin[i].scriptWitness.IsNull()) {
   ------------------
-  |  Branch (415:17): [True: 8, False: 25]
+  |  Branch (415:17): [True: 9, False: 22]
   ------------------
-  416|      8|                return true;
-  417|      8|            }
-  418|     33|        }
-  419|      6|        return false;
+  416|      9|                return true;
+  417|      9|            }
+  418|     31|        }
+  419|      5|        return false;
   420|     14|    }
 
 _ZN22transaction_identifierILb0EE11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-   64|    280|    template <typename Stream> void Unserialize(Stream& s) { m_wrapped.Unserialize(s); }
+   64|    265|    template <typename Stream> void Unserialize(Stream& s) { m_wrapped.Unserialize(s); }
 _ZN22transaction_identifierILb0EEC2Ev:
-   36|    280|    transaction_identifier() : m_wrapped{} {}
+   36|    265|    transaction_identifier() : m_wrapped{} {}
 
 _Z30MakeRandDeterministicDANGEROUSRK7uint256:
-  596|    116|{
-  597|    116|    GetRNGState().MakeDeterministic(seed);
-  598|    116|}
+  596|    107|{
+  597|    107|    GetRNGState().MakeDeterministic(seed);
+  598|    107|}
 random.cpp:_ZN12_GLOBAL__N_111GetRNGStateEv:
-  451|    116|{
+  451|    107|{
   452|       |    // This idiom relies on the guarantee that static variable are initialized
   453|       |    // on first call, even when multiple parallel calls are permitted.
-  454|    116|    static std::vector<RNGState, secure_allocator<RNGState>> g_rng(1);
-  455|    116|    return g_rng[0];
-  456|    116|}
+  454|    107|    static std::vector<RNGState, secure_allocator<RNGState>> g_rng(1);
+  455|    107|    return g_rng[0];
+  456|    107|}
 random.cpp:_ZN12_GLOBAL__N_18RNGStateD2Ev:
   367|      2|    ~RNGState() = default;
 random.cpp:_ZN12_GLOBAL__N_18RNGState17MakeDeterministicERK7uint256:
-  400|    116|    {
-  401|    116|        LOCK(m_mutex);
+  400|    107|    {
+  401|    107|        LOCK(m_mutex);
   ------------------
-  |  |  259|    116|#define LOCK(cs) UniqueLock UNIQUE_NAME(criticalblock)(MaybeCheckNotHeld(cs), #cs, __FILE__, __LINE__)
+  |  |  259|    107|#define LOCK(cs) UniqueLock UNIQUE_NAME(criticalblock)(MaybeCheckNotHeld(cs), #cs, __FILE__, __LINE__)
   |  |  ------------------
-  |  |  |  |   11|    116|#define UNIQUE_NAME(name) PASTE2(name, __COUNTER__)
+  |  |  |  |   11|    107|#define UNIQUE_NAME(name) PASTE2(name, __COUNTER__)
   |  |  |  |  ------------------
-  |  |  |  |  |  |    9|    116|#define PASTE2(x, y) PASTE(x, y)
+  |  |  |  |  |  |    9|    107|#define PASTE2(x, y) PASTE(x, y)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |    8|    116|#define PASTE(x, y) x ## y
+  |  |  |  |  |  |  |  |    8|    107|#define PASTE(x, y) x ## y
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
-  402|    116|        m_deterministic_prng.emplace(MakeByteSpan(seed));
-  403|    116|    }
+  402|    107|        m_deterministic_prng.emplace(MakeByteSpan(seed));
+  403|    107|    }
 
 _ZN7CScript16SerializationOpsI12ParamsStreamIR10SpanReader20TransactionSerParamsES_17ActionUnserializeEEvRT0_RT_T1_:
-  463|    817|    SERIALIZE_METHODS(CScript, obj) { READWRITE(AsBase<CScriptBase>(obj)); }
+  463|    614|    SERIALIZE_METHODS(CScript, obj) { READWRITE(AsBase<CScriptBase>(obj)); }
   ------------------
-  |  |  145|    817|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
+  |  |  145|    614|#define READWRITE(...) (ser_action.SerReadWriteMany(s, __VA_ARGS__))
   ------------------
 _ZN7CScript5clearEv:
-  577|    548|    {
+  577|    358|    {
   578|       |        // The default prevector::clear() does not release memory
-  579|    548|        CScriptBase::clear();
-  580|    548|        shrink_to_fit();
-  581|    548|    }
+  579|    358|        CScriptBase::clear();
+  580|    358|        shrink_to_fit();
+  581|    358|    }
 _ZN7CScriptC2Ev:
-  459|    828|    CScript() = default;
+  459|    623|    CScript() = default;
 _ZN14CScriptWitnessC2Ev:
-  591|    280|    CScriptWitness() = default;
+  591|    265|    CScriptWitness() = default;
 _ZNK14CScriptWitness6IsNullEv:
-  593|     33|    bool IsNull() const { return stack.empty(); }
+  593|     31|    bool IsNull() const { return stack.empty(); }
 
 secp256k1.c:secp256k1_ecmult_gen_context_clear:
    26|      2|static void secp256k1_ecmult_gen_context_clear(secp256k1_ecmult_gen_context *ecmult_gen_ctx) {
@@ -625,64 +625,64 @@ secp256k1.c:secp256k1_memzero_explicit:
   260|      6|}
 
 _ZNK20TransactionSerParamsclIR19CMutableTransactionEEDaOT_:
- 1219|     96|    {                                                                                    \
- 1220|     96|        return ParamsWrapper{*this, t};                                                  \
- 1221|     96|    }
+ 1219|     87|    {                                                                                    \
+ 1220|     87|        return ParamsWrapper{*this, t};                                                  \
+ 1221|     87|    }
 _ZN13ParamsWrapperI20TransactionSerParams19CMutableTransactionEC2ERKS0_RS1_:
- 1186|     96|    explicit ParamsWrapper(const Params& params, T& obj) : m_params{params}, m_object{obj} {}
+ 1186|     87|    explicit ParamsWrapper(const Params& params, T& obj) : m_params{params}, m_object{obj} {}
 sv2_messages.cpp:_ZL5UsingIN4node20Sv2Bytes64KFormatterERNSt3__16vectorIhNS2_9allocatorIhEEEEE7WrapperIT_RT0_EOSA_:
-  488|    106|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
+  488|     97|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
 _ZN7WrapperIN4node20Sv2Bytes64KFormatterERNSt3__16vectorIhNS2_9allocatorIhEEEEEC2ES7_:
-  472|    106|    explicit Wrapper(T obj) : m_object(obj) {}
+  472|     97|    explicit Wrapper(T obj) : m_object(obj) {}
 _Z11UnserializeI10DataStreamRN4node20Sv2SubmitSolutionMsgEQ14UnserializableIT0_T_EEvRS5_OS4_:
-  753|    116|{
-  754|    116|    a.Unserialize(is);
-  755|    116|}
+  753|    107|{
+  754|    107|    a.Unserialize(is);
+  755|    107|}
 _Z11UnserializeI10DataStreamR7WrapperIN4node20Sv2Bytes64KFormatterERNSt3__16vectorIhNS4_9allocatorIhEEEEEQ14UnserializableIT0_T_EEvRSD_OSC_:
-  753|    106|{
-  754|    106|    a.Unserialize(is);
-  755|    106|}
+  753|     97|{
+  754|     97|    a.Unserialize(is);
+  755|     97|}
 _ZN7WrapperIN4node20Sv2Bytes64KFormatterERNSt3__16vectorIhNS2_9allocatorIhEEEEE11UnserializeI10DataStreamEEvRT_:
-  474|    106|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
+  474|     97|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
 _Z11UnserializeI10SpanReaderR13ParamsWrapperI20TransactionSerParams19CMutableTransactionEQ14UnserializableIT0_T_EEvRS7_OS6_:
-  753|     96|{
-  754|     96|    a.Unserialize(is);
-  755|     96|}
+  753|     87|{
+  754|     87|    a.Unserialize(is);
+  755|     87|}
 _ZN13ParamsWrapperI20TransactionSerParams19CMutableTransactionE11UnserializeI10SpanReaderEEvRT_:
- 1196|     96|    {
- 1197|     96|        ParamsStream ss{s, m_params};
- 1198|     96|        ::Unserialize(ss, m_object);
- 1199|     96|    }
+ 1196|     87|    {
+ 1197|     87|        ParamsStream ss{s, m_params};
+ 1198|     87|        ::Unserialize(ss, m_object);
+ 1199|     87|    }
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsEC2ES1_RKS2_:
- 1118|     96|    ParamsStream(SubStream&& substream, const Params& params LIFETIMEBOUND) : m_params{params}, m_substream{std::forward<SubStream>(substream)} {}
+ 1118|     87|    ParamsStream(SubStream&& substream, const Params& params LIFETIMEBOUND) : m_params{params}, m_substream{std::forward<SubStream>(substream)} {}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER19CMutableTransactionQ14UnserializableIT0_T_EEvRS8_OS7_:
-  753|     96|{
-  754|     96|    a.Unserialize(is);
-  755|     96|}
+  753|     87|{
+  754|     87|    a.Unserialize(is);
+  755|     87|}
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsErsIRjEERS3_OT_:
- 1125|    110|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
+ 1125|     98|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEvRT_Rj:
-  267|    653|template <typename Stream> void Unserialize(Stream& s, uint32_t& a)  { a = ser_readdata32(s); }
+  267|    608|template <typename Stream> void Unserialize(Stream& s, uint32_t& a)  { a = ser_readdata32(s); }
 _Z14ser_readdata32I12ParamsStreamIR10SpanReader20TransactionSerParamsEEjRT_:
-   91|    659|{
-   92|    659|    uint32_t obj;
-   93|    659|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-   94|    659|    return le32toh_internal(obj);
-   95|    659|}
+   91|    614|{
+   92|    614|    uint32_t obj;
+   93|    614|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+   94|    614|    return le32toh_internal(obj);
+   95|    614|}
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsE4readENSt3__14spanISt4byteLm18446744073709551615EEE:
- 1127|  3.72k|    void read(std::span<std::byte> dst) { GetStream().read(dst); }
+ 1127|  3.11k|    void read(std::span<std::byte> dst) { GetStream().read(dst); }
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsE9GetStreamEv:
- 1145|  3.72k|    {
+ 1145|  3.11k|    {
  1146|       |        if constexpr (ContainsStream<SubStream>) {
  1147|       |            return m_substream.GetStream();
- 1148|  3.72k|        } else {
- 1149|  3.72k|            return m_substream;
- 1150|  3.72k|        }
- 1151|  3.72k|    }
+ 1148|  3.11k|        } else {
+ 1149|  3.11k|            return m_substream;
+ 1150|  3.11k|        }
+ 1151|  3.11k|    }
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsErsIRNSt3__16vectorI5CTxInNS5_9allocatorIS7_EEEEEERS3_OT_:
- 1125|    137|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
+ 1125|    123|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE5CTxInNSt3__19allocatorIS5_EEEvRT_RNS6_6vectorIT0_T1_EE:
-  857|    137|{
+  857|    123|{
   858|       |    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
   859|       |        // Limit size per read so bogus size value won't cause out of memory
   860|       |        v.clear();
@@ -694,67 +694,67 @@ _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE5CTxInNSt3__1
   866|       |            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
   867|       |            i += blk;
   868|       |        }
-  869|    137|    } else {
-  870|    137|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
-  871|    137|    }
-  872|    137|}
+  869|    123|    } else {
+  870|    123|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
+  871|    123|    }
+  872|    123|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI5CTxInNS9_9allocatorISB_EEEEEQ14UnserializableIT0_T_EEvRSI_OSH_:
-  753|    137|{
-  754|    137|    a.Unserialize(is);
-  755|    137|}
+  753|    123|{
+  754|    123|    a.Unserialize(is);
+  755|    123|}
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI5CTxInNS3_9allocatorIS5_EEEEE11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  474|    137|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
+  474|    123|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
 _ZN15VectorFormatterI16DefaultFormatterE5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vectorI5CTxInNS8_9allocatorISA_EEEEEEvRT_RT0_:
-  663|    137|    {
-  664|    137|        Formatter formatter;
-  665|    137|        v.clear();
-  666|    137|        size_t size = ReadCompactSize(s);
-  667|    137|        size_t allocated = 0;
-  668|    217|        while (allocated < size) {
+  663|    123|    {
+  664|    123|        Formatter formatter;
+  665|    123|        v.clear();
+  666|    123|        size_t size = ReadCompactSize(s);
+  667|    123|        size_t allocated = 0;
+  668|    195|        while (allocated < size) {
   ------------------
-  |  Branch (668:16): [True: 80, False: 137]
+  |  Branch (668:16): [True: 72, False: 123]
   ------------------
   669|       |            // For DoS prevention, do not blindly allocate as much as the stream claims to contain.
   670|       |            // Instead, allocate in 5MiB batches, so that an attacker actually needs to provide
   671|       |            // X MiB of data to make us allocate X+5 Mib.
-  672|     80|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
-  673|     80|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
-  674|     80|            v.reserve(allocated);
-  675|    360|            while (v.size() < allocated) {
+  672|     72|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
+  673|     72|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
+  674|     72|            v.reserve(allocated);
+  675|    337|            while (v.size() < allocated) {
   ------------------
-  |  Branch (675:20): [True: 280, False: 80]
+  |  Branch (675:20): [True: 265, False: 72]
   ------------------
-  676|    280|                v.emplace_back();
-  677|    280|                formatter.Unser(s, v.back());
-  678|    280|            }
-  679|     80|        }
-  680|    137|    };
+  676|    265|                v.emplace_back();
+  677|    265|                formatter.Unser(s, v.back());
+  678|    265|            }
+  679|     72|        }
+  680|    123|    };
 _Z15ReadCompactSizeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEmRT_b:
-  331|  1.48k|{
-  332|  1.48k|    uint8_t chSize = ser_readdata8(is);
-  333|  1.48k|    uint64_t nSizeRet = 0;
-  334|  1.48k|    if (chSize < 253)
+  331|  1.27k|{
+  332|  1.27k|    uint8_t chSize = ser_readdata8(is);
+  333|  1.27k|    uint64_t nSizeRet = 0;
+  334|  1.27k|    if (chSize < 253)
   ------------------
-  |  Branch (334:9): [True: 1.45k, False: 31]
+  |  Branch (334:9): [True: 1.24k, False: 36]
   ------------------
-  335|  1.45k|    {
-  336|  1.45k|        nSizeRet = chSize;
-  337|  1.45k|    }
-  338|     31|    else if (chSize == 253)
+  335|  1.24k|    {
+  336|  1.24k|        nSizeRet = chSize;
+  337|  1.24k|    }
+  338|     36|    else if (chSize == 253)
   ------------------
-  |  Branch (338:14): [True: 14, False: 17]
+  |  Branch (338:14): [True: 18, False: 18]
   ------------------
-  339|     14|    {
-  340|     14|        nSizeRet = ser_readdata16(is);
-  341|     14|        if (nSizeRet < 253)
+  339|     18|    {
+  340|     18|        nSizeRet = ser_readdata16(is);
+  341|     18|        if (nSizeRet < 253)
   ------------------
-  |  Branch (341:13): [True: 1, False: 13]
+  |  Branch (341:13): [True: 1, False: 17]
   ------------------
   342|      1|            throw std::ios_base::failure("non-canonical ReadCompactSize()");
-  343|     14|    }
-  344|     17|    else if (chSize == 254)
+  343|     18|    }
+  344|     18|    else if (chSize == 254)
   ------------------
-  |  Branch (344:14): [True: 6, False: 11]
+  |  Branch (344:14): [True: 6, False: 12]
   ------------------
   345|      6|    {
   346|      6|        nSizeRet = ser_readdata32(is);
@@ -764,142 +764,142 @@ _Z15ReadCompactSizeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEmRT_b:
   ------------------
   348|      1|            throw std::ios_base::failure("non-canonical ReadCompactSize()");
   349|      6|    }
-  350|     11|    else
-  351|     11|    {
-  352|     11|        nSizeRet = ser_readdata64(is);
-  353|     11|        if (nSizeRet < 0x100000000ULL)
+  350|     12|    else
+  351|     12|    {
+  352|     12|        nSizeRet = ser_readdata64(is);
+  353|     12|        if (nSizeRet < 0x100000000ULL)
   ------------------
-  |  Branch (353:13): [True: 1, False: 10]
+  |  Branch (353:13): [True: 1, False: 11]
   ------------------
   354|      1|            throw std::ios_base::failure("non-canonical ReadCompactSize()");
-  355|     11|    }
-  356|  1.48k|    if (range_check && nSizeRet > MAX_SIZE) {
+  355|     12|    }
+  356|  1.27k|    if (range_check && nSizeRet > MAX_SIZE) {
   ------------------
-  |  Branch (356:9): [True: 1.47k, False: 8]
-  |  Branch (356:24): [True: 4, False: 1.47k]
+  |  Branch (356:9): [True: 1.26k, False: 9]
+  |  Branch (356:24): [True: 4, False: 1.26k]
   ------------------
   357|      4|        throw std::ios_base::failure("ReadCompactSize(): size too large");
   358|      4|    }
-  359|  1.47k|    return nSizeRet;
-  360|  1.48k|}
+  359|  1.26k|    return nSizeRet;
+  360|  1.27k|}
 _Z13ser_readdata8I12ParamsStreamIR10SpanReader20TransactionSerParamsEEhRT_:
-   79|  1.53k|{
-   80|  1.53k|    uint8_t obj;
-   81|  1.53k|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-   82|  1.53k|    return obj;
-   83|  1.53k|}
+   79|  1.31k|{
+   80|  1.31k|    uint8_t obj;
+   81|  1.31k|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+   82|  1.31k|    return obj;
+   83|  1.31k|}
 _Z14ser_readdata16I12ParamsStreamIR10SpanReader20TransactionSerParamsEEtRT_:
-   85|     14|{
-   86|     14|    uint16_t obj;
-   87|     14|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-   88|     14|    return le16toh_internal(obj);
-   89|     14|}
+   85|     18|{
+   86|     18|    uint16_t obj;
+   87|     18|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+   88|     18|    return le16toh_internal(obj);
+   89|     18|}
 _Z14ser_readdata64I12ParamsStreamIR10SpanReader20TransactionSerParamsEEmRT_:
-  103|    555|{
-  104|    555|    uint64_t obj;
-  105|    555|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-  106|    555|    return le64toh_internal(obj);
-  107|    555|}
+  103|    365|{
+  104|    365|    uint64_t obj;
+  105|    365|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+  106|    365|    return le64toh_internal(obj);
+  107|    365|}
 _ZN16DefaultFormatter5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsE5CTxInEEvRT_RT0_:
-  768|    280|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
+  768|    265|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER5CTxInQ14UnserializableIT0_T_EEvRS8_OS7_:
-  753|    280|{
-  754|    280|    a.Unserialize(is);
-  755|    280|}
+  753|    265|{
+  754|    265|    a.Unserialize(is);
+  755|    265|}
 _ZN5CTxIn11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  217|    280|    {                                                                                               \
-  218|    280|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
-  219|    280|        Unser(s, *this);                                                                            \
-  220|    280|    }
+  217|    265|    {                                                                                               \
+  218|    265|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
+  219|    265|        Unser(s, *this);                                                                            \
+  220|    265|    }
 _ZN5CTxIn5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_RS_:
-  169|    280|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
+  169|    265|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
 _ZN17ActionUnserialize16SerReadWriteManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR9COutPointR7CScriptRjEEEvRT_DpOT0_:
- 1024|    280|    {
- 1025|    280|        ::UnserializeMany(s, args...);
- 1026|    280|    }
+ 1024|    265|    {
+ 1025|    265|        ::UnserializeMany(s, args...);
+ 1026|    265|    }
 _Z15UnserializeManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR9COutPointR7CScriptRjEEvRT_DpOT0_:
-  992|    280|{
-  993|    280|    (::Unserialize(s, args), ...);
-  994|    280|}
+  992|    265|{
+  993|    265|    (::Unserialize(s, args), ...);
+  994|    265|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER9COutPointQ14UnserializableIT0_T_EEvRS8_OS7_:
-  753|    280|{
-  754|    280|    a.Unserialize(is);
-  755|    280|}
+  753|    265|{
+  754|    265|    a.Unserialize(is);
+  755|    265|}
 _ZN9COutPoint11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  217|    280|    {                                                                                               \
-  218|    280|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
-  219|    280|        Unser(s, *this);                                                                            \
-  220|    280|    }
+  217|    265|    {                                                                                               \
+  218|    265|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
+  219|    265|        Unser(s, *this);                                                                            \
+  220|    265|    }
 _ZN9COutPoint5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_RS_:
-  169|    280|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
+  169|    265|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
 _ZN17ActionUnserialize16SerReadWriteManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR22transaction_identifierILb0EERjEEEvRT_DpOT0_:
- 1024|    280|    {
- 1025|    280|        ::UnserializeMany(s, args...);
- 1026|    280|    }
+ 1024|    265|    {
+ 1025|    265|        ::UnserializeMany(s, args...);
+ 1026|    265|    }
 _Z15UnserializeManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR22transaction_identifierILb0EERjEEvRT_DpOT0_:
-  992|    280|{
-  993|    280|    (::Unserialize(s, args), ...);
-  994|    280|}
+  992|    265|{
+  993|    265|    (::Unserialize(s, args), ...);
+  994|    265|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER22transaction_identifierILb0EEQ14UnserializableIT0_T_EEvRS9_OS8_:
-  753|    280|{
-  754|    280|    a.Unserialize(is);
-  755|    280|}
+  753|    265|{
+  754|    265|    a.Unserialize(is);
+  755|    265|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER7CScriptQ14UnserializableIT0_T_EEvRS8_OS7_:
-  753|    817|{
-  754|    817|    a.Unserialize(is);
-  755|    817|}
+  753|    614|{
+  754|    614|    a.Unserialize(is);
+  755|    614|}
 _ZN7CScript11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  217|    817|    {                                                                                               \
-  218|    817|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
-  219|    817|        Unser(s, *this);                                                                            \
-  220|    817|    }
+  217|    614|    {                                                                                               \
+  218|    614|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
+  219|    614|        Unser(s, *this);                                                                            \
+  220|    614|    }
 _ZN7CScript5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_RS_:
-  169|    817|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
+  169|    614|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
 _ZN17ActionUnserialize16SerReadWriteManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR9prevectorILj36EhjiEEEEvRT_DpOT0_:
- 1024|    817|    {
- 1025|    817|        ::UnserializeMany(s, args...);
- 1026|    817|    }
+ 1024|    614|    {
+ 1025|    614|        ::UnserializeMany(s, args...);
+ 1026|    614|    }
 _Z15UnserializeManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJR9prevectorILj36EhjiEEEvRT_DpOT0_:
-  992|    817|{
-  993|    817|    (::Unserialize(s, args), ...);
-  994|    817|}
+  992|    614|{
+  993|    614|    (::Unserialize(s, args), ...);
+  994|    614|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsELj36EhEvRT_R9prevectorIXT0_ET1_jiE:
-  814|    817|{
-  815|    817|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
+  814|    614|{
+  815|    614|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
   816|       |        // Limit size per read so bogus size value won't cause out of memory
-  817|    817|        v.clear();
-  818|    817|        unsigned int nSize = ReadCompactSize(is);
-  819|    817|        unsigned int i = 0;
-  820|  1.37k|        while (i < nSize) {
+  817|    614|        v.clear();
+  818|    614|        unsigned int nSize = ReadCompactSize(is);
+  819|    614|        unsigned int i = 0;
+  820|  1.01k|        while (i < nSize) {
   ------------------
-  |  Branch (820:16): [True: 556, False: 817]
+  |  Branch (820:16): [True: 396, False: 614]
   ------------------
-  821|    556|            unsigned int blk = std::min(nSize - i, (unsigned int)(1 + 4999999 / sizeof(T)));
-  822|    556|            v.resize_uninitialized(i + blk);
-  823|    556|            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
-  824|    556|            i += blk;
-  825|    556|        }
+  821|    396|            unsigned int blk = std::min(nSize - i, (unsigned int)(1 + 4999999 / sizeof(T)));
+  822|    396|            v.resize_uninitialized(i + blk);
+  823|    396|            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
+  824|    396|            i += blk;
+  825|    396|        }
   826|       |    } else {
   827|       |        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
   828|       |    }
-  829|    817|}
+  829|    614|}
 _Z6AsBaseI9prevectorILj36EhjiE7CScriptERT_RT0_:
-  134|    817|{
-  135|    817|    static_assert(std::is_base_of_v<Out, In>);
-  136|    817|    return x;
-  137|    817|}
+  134|    614|{
+  135|    614|    static_assert(std::is_base_of_v<Out, In>);
+  136|    614|    return x;
+  137|    614|}
 sv2_messages.cpp:_ZL5UsingI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI5CTxInNS3_9allocatorIS5_EEEEE7WrapperIT_RT0_EOSC_:
-  488|    137|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
+  488|    123|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI5CTxInNS3_9allocatorIS5_EEEEEC2ES9_:
-  472|    137|    explicit Wrapper(T obj) : m_object(obj) {}
+  472|    123|    explicit Wrapper(T obj) : m_object(obj) {}
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsErsIRhEERS3_OT_:
- 1125|     47|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
+ 1125|     42|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEvRT_Rh:
-  263|     47|template <typename Stream> void Unserialize(Stream& s, uint8_t& a)   { a = ser_readdata8(s); }
+  263|     42|template <typename Stream> void Unserialize(Stream& s, uint8_t& a)   { a = ser_readdata8(s); }
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsErsIRNSt3__16vectorI6CTxOutNS5_9allocatorIS7_EEEEEERS3_OT_:
- 1125|     73|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
+ 1125|     61|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE6CTxOutNSt3__19allocatorIS5_EEEvRT_RNS6_6vectorIT0_T1_EE:
-  857|     73|{
+  857|     61|{
   858|       |    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
   859|       |        // Limit size per read so bogus size value won't cause out of memory
   860|       |        v.clear();
@@ -911,72 +911,72 @@ _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE6CTxOutNSt3__
   866|       |            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
   867|       |            i += blk;
   868|       |        }
-  869|     73|    } else {
-  870|     73|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
-  871|     73|    }
-  872|     73|}
+  869|     61|    } else {
+  870|     61|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
+  871|     61|    }
+  872|     61|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI6CTxOutNS9_9allocatorISB_EEEEEQ14UnserializableIT0_T_EEvRSI_OSH_:
-  753|     73|{
-  754|     73|    a.Unserialize(is);
-  755|     73|}
+  753|     61|{
+  754|     61|    a.Unserialize(is);
+  755|     61|}
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI6CTxOutNS3_9allocatorIS5_EEEEE11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  474|     73|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
+  474|     61|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
 _ZN15VectorFormatterI16DefaultFormatterE5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vectorI6CTxOutNS8_9allocatorISA_EEEEEEvRT_RT0_:
-  663|     73|    {
-  664|     73|        Formatter formatter;
-  665|     73|        v.clear();
-  666|     73|        size_t size = ReadCompactSize(s);
-  667|     73|        size_t allocated = 0;
-  668|    130|        while (allocated < size) {
+  663|     61|    {
+  664|     61|        Formatter formatter;
+  665|     61|        v.clear();
+  666|     61|        size_t size = ReadCompactSize(s);
+  667|     61|        size_t allocated = 0;
+  668|    108|        while (allocated < size) {
   ------------------
-  |  Branch (668:16): [True: 57, False: 73]
+  |  Branch (668:16): [True: 47, False: 61]
   ------------------
   669|       |            // For DoS prevention, do not blindly allocate as much as the stream claims to contain.
   670|       |            // Instead, allocate in 5MiB batches, so that an attacker actually needs to provide
   671|       |            // X MiB of data to make us allocate X+5 Mib.
-  672|     57|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
-  673|     57|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
-  674|     57|            v.reserve(allocated);
-  675|    605|            while (v.size() < allocated) {
+  672|     47|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
+  673|     47|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
+  674|     47|            v.reserve(allocated);
+  675|    405|            while (v.size() < allocated) {
   ------------------
-  |  Branch (675:20): [True: 548, False: 57]
+  |  Branch (675:20): [True: 358, False: 47]
   ------------------
-  676|    548|                v.emplace_back();
-  677|    548|                formatter.Unser(s, v.back());
-  678|    548|            }
-  679|     57|        }
-  680|     73|    };
+  676|    358|                v.emplace_back();
+  677|    358|                formatter.Unser(s, v.back());
+  678|    358|            }
+  679|     47|        }
+  680|     61|    };
 _ZN16DefaultFormatter5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsE6CTxOutEEvRT_RT0_:
-  768|    548|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
+  768|    358|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsER6CTxOutQ14UnserializableIT0_T_EEvRS8_OS7_:
-  753|    548|{
-  754|    548|    a.Unserialize(is);
-  755|    548|}
+  753|    358|{
+  754|    358|    a.Unserialize(is);
+  755|    358|}
 _ZN6CTxOut11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  217|    548|    {                                                                                               \
-  218|    548|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
-  219|    548|        Unser(s, *this);                                                                            \
-  220|    548|    }
+  217|    358|    {                                                                                               \
+  218|    358|        static_assert(std::is_same_v<cls&, decltype(*this)>, "Unserialize type mismatch");          \
+  219|    358|        Unser(s, *this);                                                                            \
+  220|    358|    }
 _ZN6CTxOut5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_RS_:
-  169|    548|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
+  169|    358|    static void Unser(Stream& s, cls& obj) { SerializationOps(obj, s, ActionUnserialize{}); } \
 _ZN17ActionUnserialize16SerReadWriteManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJRlR7CScriptEEEvRT_DpOT0_:
- 1024|    548|    {
- 1025|    548|        ::UnserializeMany(s, args...);
- 1026|    548|    }
+ 1024|    358|    {
+ 1025|    358|        ::UnserializeMany(s, args...);
+ 1026|    358|    }
 _Z15UnserializeManyI12ParamsStreamIR10SpanReader20TransactionSerParamsEJRlR7CScriptEEvRT_DpOT0_:
-  992|    548|{
-  993|    548|    (::Unserialize(s, args), ...);
-  994|    548|}
+  992|    358|{
+  993|    358|    (::Unserialize(s, args), ...);
+  994|    358|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEvRT_Rl:
-  268|    548|template <typename Stream> void Unserialize(Stream& s, int64_t& a)   { a = int64_t(ser_readdata64(s)); }
+  268|    358|template <typename Stream> void Unserialize(Stream& s, int64_t& a)   { a = int64_t(ser_readdata64(s)); }
 sv2_messages.cpp:_ZL5UsingI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI6CTxOutNS3_9allocatorIS5_EEEEE7WrapperIT_RT0_EOSC_:
-  488|     73|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
+  488|     61|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorI6CTxOutNS3_9allocatorIS5_EEEEEC2ES9_:
-  472|     73|    explicit Wrapper(T obj) : m_object(obj) {}
+  472|     61|    explicit Wrapper(T obj) : m_object(obj) {}
 _ZN12ParamsStreamIR10SpanReader20TransactionSerParamsErsIRNSt3__16vectorINS6_IhNS5_9allocatorIhEEEENS7_IS9_EEEEEERS3_OT_:
- 1125|     85|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
+ 1125|     92|    template <typename U> ParamsStream& operator>>(U&& obj) { ::Unserialize(*this, obj); return *this; }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vectorIhNS5_9allocatorIhEEEENS7_IS9_EEEvRT_RNS6_IT0_T1_EE:
-  857|     85|{
+  857|     92|{
   858|       |    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
   859|       |        // Limit size per read so bogus size value won't cause out of memory
   860|       |        v.clear();
@@ -988,197 +988,197 @@ _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vecto
   866|       |            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
   867|       |            i += blk;
   868|       |        }
-  869|     85|    } else {
-  870|     85|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
-  871|     85|    }
-  872|     85|}
+  869|     92|    } else {
+  870|     92|        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
+  871|     92|    }
+  872|     92|}
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsE7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorINSA_IhNS9_9allocatorIhEEEENSB_ISD_EEEEEQ14UnserializableIT0_T_EEvRSJ_OSI_:
-  753|     85|{
-  754|     85|    a.Unserialize(is);
-  755|     85|}
+  753|     92|{
+  754|     92|    a.Unserialize(is);
+  755|     92|}
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorINS4_IhNS3_9allocatorIhEEEENS5_IS7_EEEEE11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  474|     85|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
+  474|     92|    template<typename Stream> void Unserialize(Stream &s) { Formatter().Unser(s, m_object); }
 _ZN15VectorFormatterI16DefaultFormatterE5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vectorINS9_IhNS8_9allocatorIhEEEENSA_ISC_EEEEEEvRT_RT0_:
-  663|     85|    {
-  664|     85|        Formatter formatter;
-  665|     85|        v.clear();
-  666|     85|        size_t size = ReadCompactSize(s);
-  667|     85|        size_t allocated = 0;
-  668|    139|        while (allocated < size) {
+  663|     92|    {
+  664|     92|        Formatter formatter;
+  665|     92|        v.clear();
+  666|     92|        size_t size = ReadCompactSize(s);
+  667|     92|        size_t allocated = 0;
+  668|    156|        while (allocated < size) {
   ------------------
-  |  Branch (668:16): [True: 54, False: 85]
+  |  Branch (668:16): [True: 64, False: 92]
   ------------------
   669|       |            // For DoS prevention, do not blindly allocate as much as the stream claims to contain.
   670|       |            // Instead, allocate in 5MiB batches, so that an attacker actually needs to provide
   671|       |            // X MiB of data to make us allocate X+5 Mib.
-  672|     54|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
-  673|     54|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
-  674|     54|            v.reserve(allocated);
-  675|    428|            while (v.size() < allocated) {
+  672|     64|            static_assert(sizeof(typename V::value_type) <= MAX_VECTOR_ALLOCATE, "Vector element size too large");
+  673|     64|            allocated = std::min(size, allocated + MAX_VECTOR_ALLOCATE / sizeof(typename V::value_type));
+  674|     64|            v.reserve(allocated);
+  675|    450|            while (v.size() < allocated) {
   ------------------
-  |  Branch (675:20): [True: 374, False: 54]
+  |  Branch (675:20): [True: 386, False: 64]
   ------------------
-  676|    374|                v.emplace_back();
-  677|    374|                formatter.Unser(s, v.back());
-  678|    374|            }
-  679|     54|        }
-  680|     85|    };
+  676|    386|                v.emplace_back();
+  677|    386|                formatter.Unser(s, v.back());
+  678|    386|            }
+  679|     64|        }
+  680|     92|    };
 _ZN16DefaultFormatter5UnserI12ParamsStreamIR10SpanReader20TransactionSerParamsENSt3__16vectorIhNS6_9allocatorIhEEEEEEvRT_RT0_:
-  768|    374|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
+  768|    386|    static void Unser(Stream& s, T& t) { Unserialize(s, t); }
 _Z11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEhNSt3__19allocatorIhEEEvRT_RNS5_6vectorIT0_T1_EE:
-  857|    374|{
-  858|    374|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
+  857|    386|{
+  858|    386|    if constexpr (BasicByte<T>) { // Use optimized version for unformatted basic bytes
   859|       |        // Limit size per read so bogus size value won't cause out of memory
-  860|    374|        v.clear();
-  861|    374|        unsigned int nSize = ReadCompactSize(is);
-  862|    374|        unsigned int i = 0;
-  863|    500|        while (i < nSize) {
+  860|    386|        v.clear();
+  861|    386|        unsigned int nSize = ReadCompactSize(is);
+  862|    386|        unsigned int i = 0;
+  863|    525|        while (i < nSize) {
   ------------------
-  |  Branch (863:16): [True: 126, False: 374]
+  |  Branch (863:16): [True: 139, False: 386]
   ------------------
-  864|    126|            unsigned int blk = std::min(nSize - i, (unsigned int)(1 + 4999999 / sizeof(T)));
-  865|    126|            v.resize(i + blk);
-  866|    126|            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
-  867|    126|            i += blk;
-  868|    126|        }
+  864|    139|            unsigned int blk = std::min(nSize - i, (unsigned int)(1 + 4999999 / sizeof(T)));
+  865|    139|            v.resize(i + blk);
+  866|    139|            is.read(std::as_writable_bytes(std::span{&v[i], blk}));
+  867|    139|            i += blk;
+  868|    139|        }
   869|       |    } else {
   870|       |        Unserialize(is, Using<VectorFormatter<DefaultFormatter>>(v));
   871|       |    }
-  872|    374|}
+  872|    386|}
 sv2_messages.cpp:_ZL5UsingI15VectorFormatterI16DefaultFormatterERNSt3__16vectorINS4_IhNS3_9allocatorIhEEEENS5_IS7_EEEEE7WrapperIT_RT0_EOSD_:
-  488|     85|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
+  488|     92|static inline Wrapper<Formatter, T&> Using(T&& t) { return Wrapper<Formatter, T&>(t); }
 _ZN7WrapperI15VectorFormatterI16DefaultFormatterERNSt3__16vectorINS4_IhNS3_9allocatorIhEEEENS5_IS7_EEEEEC2ESA_:
-  472|     85|    explicit Wrapper(T obj) : m_object(obj) {}
+  472|     92|    explicit Wrapper(T obj) : m_object(obj) {}
 _ZNK12ParamsStreamIR10SpanReader20TransactionSerParamsE9GetParamsIS2_EERKDav:
- 1135|     96|    {
- 1136|     96|        if constexpr (std::is_convertible_v<Params, P>) {
- 1137|     96|            return m_params;
+ 1135|     87|    {
+ 1136|     87|        if constexpr (std::is_convertible_v<Params, P>) {
+ 1137|     87|            return m_params;
  1138|       |        } else {
  1139|       |            return m_substream.template GetParams<P>();
  1140|       |        }
- 1141|     96|    }
+ 1141|     87|    }
 _Z11UnserializeI10DataStreamEvRT_Rm:
-  269|    116|template <typename Stream> void Unserialize(Stream& s, uint64_t& a)  { a = ser_readdata64(s); }
+  269|    107|template <typename Stream> void Unserialize(Stream& s, uint64_t& a)  { a = ser_readdata64(s); }
 _Z14ser_readdata64I10DataStreamEmRT_:
-  103|    116|{
-  104|    116|    uint64_t obj;
-  105|    116|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-  106|    116|    return le64toh_internal(obj);
-  107|    116|}
+  103|    107|{
+  104|    107|    uint64_t obj;
+  105|    107|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+  106|    107|    return le64toh_internal(obj);
+  107|    107|}
 _Z11UnserializeI10DataStreamEvRT_Rt:
-  265|    106|template <typename Stream> void Unserialize(Stream& s, uint16_t& a)  { a = ser_readdata16(s); }
+  265|     97|template <typename Stream> void Unserialize(Stream& s, uint16_t& a)  { a = ser_readdata16(s); }
 _Z14ser_readdata16I10DataStreamEtRT_:
-   85|    106|{
-   86|    106|    uint16_t obj;
-   87|    106|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-   88|    106|    return le16toh_internal(obj);
-   89|    106|}
+   85|     97|{
+   86|     97|    uint16_t obj;
+   87|     97|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+   88|     97|    return le16toh_internal(obj);
+   89|     97|}
 _Z11UnserializeI10DataStreamEvRT_Rj:
-  267|    327|template <typename Stream> void Unserialize(Stream& s, uint32_t& a)  { a = ser_readdata32(s); }
+  267|    300|template <typename Stream> void Unserialize(Stream& s, uint32_t& a)  { a = ser_readdata32(s); }
 _Z14ser_readdata32I10DataStreamEjRT_:
-   91|    327|{
-   92|    327|    uint32_t obj;
-   93|    327|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
-   94|    327|    return le32toh_internal(obj);
-   95|    327|}
+   91|    300|{
+   92|    300|    uint32_t obj;
+   93|    300|    s.read(std::as_writable_bytes(std::span{&obj, 1}));
+   94|    300|    return le32toh_internal(obj);
+   95|    300|}
 
 _Z20MakeWritableByteSpanIRNSt3__16vectorIhNS0_9allocatorIhEEEEEDaOT_:
-   90|    103|{
-   91|    103|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
-   92|    103|}
+   90|     94|{
+   91|     94|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
+   92|     94|}
 _Z20MakeWritableByteSpanIRNSt3__15arrayIhLm32EEEEDaOT_:
-   90|    280|{
-   91|    280|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
-   92|    280|}
+   90|    265|{
+   91|    265|    return std::as_writable_bytes(std::span{std::forward<V>(v)});
+   92|    265|}
 _Z12MakeByteSpanI7uint256EDaRKT_:
-   85|    116|{
-   86|    116|    return std::as_bytes(std::span{v});
-   87|    116|}
+   85|    107|{
+   86|    107|    return std::as_bytes(std::span{v});
+   87|    107|}
 
 _ZN10DataStreamC2ENSt3__14spanIKhLm18446744073709551615EEE:
-  148|    116|    explicit DataStream(std::span<const uint8_t> sp) : DataStream{std::as_bytes(sp)} {}
+  148|    107|    explicit DataStream(std::span<const uint8_t> sp) : DataStream{std::as_bytes(sp)} {}
 _ZN10DataStreamrsIRN4node20Sv2SubmitSolutionMsgEEERS_OT_:
-  249|    116|    {
-  250|    116|        ::Unserialize(*this, obj);
-  251|    116|        return (*this);
-  252|    116|    }
+  249|    107|    {
+  250|    107|        ::Unserialize(*this, obj);
+  251|    107|        return (*this);
+  252|    107|    }
 _ZN10DataStreamrsI7WrapperIN4node20Sv2Bytes64KFormatterERNSt3__16vectorIhNS4_9allocatorIhEEEEEEERS_OT_:
-  249|    106|    {
-  250|    106|        ::Unserialize(*this, obj);
-  251|    106|        return (*this);
-  252|    106|    }
+  249|     97|    {
+  250|     97|        ::Unserialize(*this, obj);
+  251|     97|        return (*this);
+  252|     97|    }
 _ZN10SpanReaderC2ENSt3__14spanIKhLm18446744073709551615EEE:
-   91|     96|    explicit SpanReader(std::span<const unsigned char> data) : m_data{std::as_bytes(data)} {}
+   91|     87|    explicit SpanReader(std::span<const unsigned char> data) : m_data{std::as_bytes(data)} {}
 _ZN10SpanReaderrsI13ParamsWrapperI20TransactionSerParams19CMutableTransactionEEERS_OT_:
-   96|     96|    {
-   97|     96|        ::Unserialize(*this, obj);
-   98|     96|        return (*this);
-   99|     96|    }
+   96|     87|    {
+   97|     87|        ::Unserialize(*this, obj);
+   98|     87|        return (*this);
+   99|     87|    }
 _ZN10SpanReader4readENSt3__14spanISt4byteLm18446744073709551615EEE:
-  105|  3.72k|    {
-  106|  3.72k|        if (dst.size() == 0) {
+  105|  3.11k|    {
+  106|  3.11k|        if (dst.size() == 0) {
   ------------------
-  |  Branch (106:13): [True: 0, False: 3.72k]
+  |  Branch (106:13): [True: 0, False: 3.11k]
   ------------------
   107|      0|            return;
   108|      0|        }
   109|       |
   110|       |        // Read from the beginning of the buffer
-  111|  3.72k|        if (dst.size() > m_data.size()) {
+  111|  3.11k|        if (dst.size() > m_data.size()) {
   ------------------
-  |  Branch (111:13): [True: 69, False: 3.65k]
+  |  Branch (111:13): [True: 61, False: 3.05k]
   ------------------
-  112|     69|            throw std::ios_base::failure("SpanReader::read(): end of data");
-  113|     69|        }
-  114|  3.65k|        memcpy(dst.data(), m_data.data(), dst.size());
-  115|  3.65k|        m_data = m_data.subspan(dst.size());
-  116|  3.65k|    }
+  112|     61|            throw std::ios_base::failure("SpanReader::read(): end of data");
+  113|     61|        }
+  114|  3.05k|        memcpy(dst.data(), m_data.data(), dst.size());
+  115|  3.05k|        m_data = m_data.subspan(dst.size());
+  116|  3.05k|    }
 _ZNK10SpanReader5emptyEv:
-  102|     12|    bool empty() const { return m_data.empty(); }
+  102|      9|    bool empty() const { return m_data.empty(); }
 _ZN10DataStreamrsIRmEERS_OT_:
-  249|    116|    {
-  250|    116|        ::Unserialize(*this, obj);
-  251|    116|        return (*this);
-  252|    116|    }
+  249|    107|    {
+  250|    107|        ::Unserialize(*this, obj);
+  251|    107|        return (*this);
+  252|    107|    }
 _ZN10DataStreamC2ENSt3__14spanIKSt4byteLm18446744073709551615EEE:
-  149|    116|    explicit DataStream(std::span<const value_type> sp) : vch(sp.data(), sp.data() + sp.size()) {}
+  149|    107|    explicit DataStream(std::span<const value_type> sp) : vch(sp.data(), sp.data() + sp.size()) {}
 _ZN10DataStreamrsIRtEERS_OT_:
-  249|    106|    {
-  250|    106|        ::Unserialize(*this, obj);
-  251|    106|        return (*this);
-  252|    106|    }
+  249|     97|    {
+  250|     97|        ::Unserialize(*this, obj);
+  251|     97|        return (*this);
+  252|     97|    }
 _ZN10DataStream4readENSt3__14spanISt4byteLm18446744073709551615EEE:
-  202|    652|    {
-  203|    652|        if (dst.size() == 0) return;
+  202|    598|    {
+  203|    598|        if (dst.size() == 0) return;
   ------------------
-  |  Branch (203:13): [True: 0, False: 652]
+  |  Branch (203:13): [True: 0, False: 598]
   ------------------
   204|       |
   205|       |        // Read from the beginning of the buffer
-  206|    652|        auto next_read_pos{CheckedAdd(m_read_pos, dst.size())};
-  207|    652|        if (!next_read_pos.has_value() || next_read_pos.value() > vch.size()) {
+  206|    598|        auto next_read_pos{CheckedAdd(m_read_pos, dst.size())};
+  207|    598|        if (!next_read_pos.has_value() || next_read_pos.value() > vch.size()) {
   ------------------
-  |  Branch (207:13): [True: 0, False: 652]
-  |  Branch (207:43): [True: 20, False: 632]
+  |  Branch (207:13): [True: 0, False: 598]
+  |  Branch (207:43): [True: 20, False: 578]
   ------------------
   208|     20|            throw std::ios_base::failure("DataStream::read(): end of data");
   209|     20|        }
-  210|    632|        memcpy(dst.data(), &vch[m_read_pos], dst.size());
-  211|    632|        if (next_read_pos.value() == vch.size()) {
+  210|    578|        memcpy(dst.data(), &vch[m_read_pos], dst.size());
+  211|    578|        if (next_read_pos.value() == vch.size()) {
   ------------------
-  |  Branch (211:13): [True: 91, False: 541]
+  |  Branch (211:13): [True: 88, False: 490]
   ------------------
-  212|     91|            m_read_pos = 0;
-  213|     91|            vch.clear();
-  214|     91|            return;
-  215|     91|        }
-  216|    541|        m_read_pos = next_read_pos.value();
-  217|    541|    }
+  212|     88|            m_read_pos = 0;
+  213|     88|            vch.clear();
+  214|     88|            return;
+  215|     88|        }
+  216|    490|        m_read_pos = next_read_pos.value();
+  217|    490|    }
 _ZN10DataStreamrsIRjEERS_OT_:
-  249|    327|    {
-  250|    327|        ::Unserialize(*this, obj);
-  251|    327|        return (*this);
-  252|    327|    }
+  249|    300|    {
+  250|    300|        ::Unserialize(*this, obj);
+  251|    300|        return (*this);
+  252|    300|    }
 
 random.cpp:_ZN16secure_allocatorIN12_GLOBAL__N_18RNGStateEE10deallocateEPS1_m:
    37|      2|    {
@@ -1192,26 +1192,26 @@ random.cpp:_ZN16secure_allocatorIN12_GLOBAL__N_18RNGStateEE10deallocateEPS1_m:
    42|      2|    }
 
 _ZN25zero_after_free_allocatorISt4byteE10deallocateEPS0_m:
-   30|    116|    {
-   31|    116|        if (p != nullptr)
+   30|    107|    {
+   31|    107|        if (p != nullptr)
   ------------------
-  |  Branch (31:13): [True: 116, False: 0]
+  |  Branch (31:13): [True: 107, False: 0]
   ------------------
-   32|    116|            memory_cleanse(p, sizeof(T) * n);
-   33|    116|        std::allocator<T>{}.deallocate(p, n);
-   34|    116|    }
+   32|    107|            memory_cleanse(p, sizeof(T) * n);
+   33|    107|        std::allocator<T>{}.deallocate(p, n);
+   34|    107|    }
 _ZN25zero_after_free_allocatorISt4byteE8allocateEm:
-   25|    116|    {
-   26|    116|        return std::allocator<T>{}.allocate(n);
-   27|    116|    }
+   25|    107|    {
+   26|    107|        return std::allocator<T>{}.allocate(n);
+   27|    107|    }
 
 _Z14memory_cleansePvm:
-   15|    360|{
+   15|    333|{
    16|       |#if defined(WIN32)
    17|       |    /* SecureZeroMemory is guaranteed not to be optimized out. */
    18|       |    SecureZeroMemory(ptr, len);
    19|       |#else
-   20|    360|    std::memset(ptr, 0, len);
+   20|    333|    std::memset(ptr, 0, len);
    21|       |
    22|       |    /* Memory barrier that scares the compiler away from optimizing out the memset.
    23|       |     *
@@ -1224,9 +1224,9 @@ _Z14memory_cleansePvm:
    30|       |     * just not remove it entirely. See "Dead Store Elimination (Still) Considered Harmful" by
    31|       |     * Yang et al. (USENIX Security 2017) for more background.
    32|       |     */
-   33|    360|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
-   34|    360|#endif
-   35|    360|}
+   33|    333|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
+   34|    333|#endif
+   35|    333|}
 
 _ZN5ArenaD2Ev:
    48|      2|Arena::~Arena() = default;
@@ -1332,31 +1332,31 @@ _ZN19LockedPageAllocatorD2Ev:
    22|      2|    virtual ~LockedPageAllocator() = default;
 
 _ZN4node20Sv2SubmitSolutionMsgC2Ev:
-  645|    116|    Sv2SubmitSolutionMsg() = default;
+  645|    107|    Sv2SubmitSolutionMsg() = default;
 _ZN4node20Sv2SubmitSolutionMsg11UnserializeI10DataStreamEEvRT_:
-  649|    116|    {
-  650|    116|        s >> m_template_id >> m_version >> m_ntime >> m_nonce;
+  649|    107|    {
+  650|    107|        s >> m_template_id >> m_version >> m_ntime >> m_nonce;
   651|       |
   652|       |        // The coinbase transaction is a B0_64K, which it must fill exactly.
-  653|    116|        std::vector<uint8_t> coinbase_tx;
-  654|    116|        s >> Using<Sv2Bytes64KFormatter>(coinbase_tx);
-  655|    116|        SpanReader tx_reader{coinbase_tx};
-  656|    116|        tx_reader >> TX_WITH_WITNESS(m_coinbase_tx);
-  657|    116|        if (!tx_reader.empty()) throw std::ios_base::failure("coinbase_tx is shorter than its length");
+  653|    107|        std::vector<uint8_t> coinbase_tx;
+  654|    107|        s >> Using<Sv2Bytes64KFormatter>(coinbase_tx);
+  655|    107|        SpanReader tx_reader{coinbase_tx};
+  656|    107|        tx_reader >> TX_WITH_WITNESS(m_coinbase_tx);
+  657|    107|        if (!tx_reader.empty()) throw std::ios_base::failure("coinbase_tx is shorter than its length");
   ------------------
-  |  Branch (657:13): [True: 3, False: 113]
+  |  Branch (657:13): [True: 3, False: 104]
   ------------------
-  658|    116|    }
+  658|    107|    }
 _ZN4node20Sv2Bytes64KFormatter5UnserI10DataStreamNSt3__16vectorIhNS3_9allocatorIhEEEEEEvRT_RT0_:
-   79|    106|    {
-   80|    106|        uint16_t size;
-   81|    106|        s >> size;
-   82|    106|        v.resize(size);
-   83|    106|        if (size != 0) s.read(MakeWritableByteSpan(v));
+   79|     97|    {
+   80|     97|        uint16_t size;
+   81|     97|        s >> size;
+   82|     97|        v.resize(size);
+   83|     97|        if (size != 0) s.read(MakeWritableByteSpan(v));
   ------------------
-  |  Branch (83:13): [True: 103, False: 3]
+  |  Branch (83:13): [True: 94, False: 3]
   ------------------
-   84|    106|    }
+   84|     97|    }
 
 _ZN14AnnotatedMixinINSt3__115recursive_mutexEED2Ev:
    89|      2|    ~AnnotatedMixin() {
@@ -1395,9 +1395,9 @@ _ZN10UniqueLockI14AnnotatedMixinINSt3__115recursive_mutexEEED2Ev:
   194|      2|            LeaveCritical();
   195|      2|    }
 _Z13LeaveCriticalv:
-   71|    118|inline void LeaveCritical() {}
+   71|    109|inline void LeaveCritical() {}
 _Z17MaybeCheckNotHeldR14AnnotatedMixinINSt3__15mutexEE:
-  249|    116|inline Mutex& MaybeCheckNotHeld(Mutex& cs) EXCLUSIVE_LOCKS_REQUIRED(!cs) LOCK_RETURNED(cs) { return cs; }
+  249|    107|inline Mutex& MaybeCheckNotHeld(Mutex& cs) EXCLUSIVE_LOCKS_REQUIRED(!cs) LOCK_RETURNED(cs) { return cs; }
 _Z10DeleteLockPv:
    77|      6|inline void DeleteLock(void* cs) {}
 _ZN14AnnotatedMixinINSt3__15mutexEED2Ev:
@@ -1405,52 +1405,52 @@ _ZN14AnnotatedMixinINSt3__15mutexEED2Ev:
    90|      4|        DeleteLock((void*)this);
    91|      4|    }
 _ZN10UniqueLockI14AnnotatedMixinINSt3__15mutexEEEC2ERS3_PKcS7_ib:
-  172|    116|    UniqueLock(MutexType& mutexIn, const char* pszName, const char* pszFile, int nLine, bool fTry = false) EXCLUSIVE_LOCK_FUNCTION(mutexIn) : Base(mutexIn, std::defer_lock)
-  173|    116|    {
-  174|    116|        if (fTry)
+  172|    107|    UniqueLock(MutexType& mutexIn, const char* pszName, const char* pszFile, int nLine, bool fTry = false) EXCLUSIVE_LOCK_FUNCTION(mutexIn) : Base(mutexIn, std::defer_lock)
+  173|    107|    {
+  174|    107|        if (fTry)
   ------------------
-  |  Branch (174:13): [True: 0, False: 116]
+  |  Branch (174:13): [True: 0, False: 107]
   ------------------
   175|      0|            TryEnter(pszName, pszFile, nLine);
-  176|    116|        else
-  177|    116|            Enter(pszName, pszFile, nLine);
-  178|    116|    }
+  176|    107|        else
+  177|    107|            Enter(pszName, pszFile, nLine);
+  178|    107|    }
 _Z13EnterCriticalINSt3__15mutexEEvPKcS3_iPT_b:
-   70|    116|inline void EnterCritical(const char* pszName, const char* pszFile, int nLine, MutexType* cs, bool fTry = false) {}
+   70|    107|inline void EnterCritical(const char* pszName, const char* pszFile, int nLine, MutexType* cs, bool fTry = false) {}
 _ZN10UniqueLockI14AnnotatedMixinINSt3__15mutexEEE5EnterEPKcS6_i:
-  152|    116|    {
-  153|    116|        EnterCritical(pszName, pszFile, nLine, Base::mutex());
+  152|    107|    {
+  153|    107|        EnterCritical(pszName, pszFile, nLine, Base::mutex());
   154|       |#ifdef DEBUG_LOCKCONTENTION
   155|       |        if (Base::try_lock()) return;
   156|       |        LOG_TIME_MICROS_WITH_CATEGORY(strprintf("lock contention %s, %s:%d", pszName, pszFile, nLine), BCLog::LOCK);
   157|       |#endif
-  158|    116|        Base::lock();
-  159|    116|    }
+  158|    107|        Base::lock();
+  159|    107|    }
 _ZN10UniqueLockI14AnnotatedMixinINSt3__15mutexEEED2Ev:
-  192|    116|    {
-  193|    116|        if (Base::owns_lock())
+  192|    107|    {
+  193|    107|        if (Base::owns_lock())
   ------------------
-  |  Branch (193:13): [True: 116, False: 0]
+  |  Branch (193:13): [True: 107, False: 0]
   ------------------
-  194|    116|            LeaveCritical();
-  195|    116|    }
+  194|    107|            LeaveCritical();
+  195|    107|    }
 
 _ZN12CheckGlobalsC2Ev:
-   56|    116|CheckGlobals::CheckGlobals() : m_impl(std::make_unique<CheckGlobalsImpl>()) {}
+   56|    107|CheckGlobals::CheckGlobals() : m_impl(std::make_unique<CheckGlobalsImpl>()) {}
 _ZN12CheckGlobalsD2Ev:
-   57|    116|CheckGlobals::~CheckGlobals() = default;
+   57|    107|CheckGlobals::~CheckGlobals() = default;
 _ZN16CheckGlobalsImplC2Ev:
-   17|    116|    {
-   18|    116|        g_used_g_prng = false;
-   19|    116|        g_seeded_g_prng_zero = false;
-   20|    116|        g_used_system_time = false;
-   21|    116|        SetMockTime(0s);
-   22|    116|    }
+   17|    107|    {
+   18|    107|        g_used_g_prng = false;
+   19|    107|        g_seeded_g_prng_zero = false;
+   20|    107|        g_used_system_time = false;
+   21|    107|        SetMockTime(0s);
+   22|    107|    }
 _ZN16CheckGlobalsImplD2Ev:
-   24|    116|    {
-   25|    116|        if (g_used_g_prng && !g_seeded_g_prng_zero) {
+   24|    107|    {
+   25|    107|        if (g_used_g_prng && !g_seeded_g_prng_zero) {
   ------------------
-  |  Branch (25:13): [True: 0, False: 116]
+  |  Branch (25:13): [True: 0, False: 107]
   |  Branch (25:30): [True: 0, False: 0]
   ------------------
    26|      0|            std::cerr << "\n\n"
@@ -1468,9 +1468,9 @@ _ZN16CheckGlobalsImplD2Ev:
    38|      0|            std::abort(); // Abort, because AFL may try to recover from a std::exit
    39|      0|        }
    40|       |
-   41|    116|        if (g_used_system_time) {
+   41|    107|        if (g_used_system_time) {
   ------------------
-  |  Branch (41:13): [True: 0, False: 116]
+  |  Branch (41:13): [True: 0, False: 107]
   ------------------
    42|      0|            std::cerr << "\n\n"
    43|      0|                         "The current fuzz target accessed system time.\n\n"
@@ -1483,33 +1483,33 @@ _ZN16CheckGlobalsImplD2Ev:
    50|      0|                      << std::endl;
    51|      0|            std::abort();
    52|      0|        }
-   53|    116|    }
+   53|    107|    }
 
 LLVMFuzzerTestOneInput:
-  229|    116|{
-  230|    116|    test_one_input({data, size});
-  231|    116|    return 0;
-  232|    116|}
+  229|    107|{
+  230|    107|    test_one_input({data, size});
+  231|    107|    return 0;
+  232|    107|}
 fuzz.cpp:_ZL14test_one_inputNSt3__14spanIKhLm18446744073709551615EEE:
-   95|    116|{
-   96|    116|    (*Assert(g_test_one_input))(buffer);
+   95|    107|{
+   96|    107|    (*Assert(g_test_one_input))(buffer);
   ------------------
-  |  |  106|    116|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
+  |  |  106|    107|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
   ------------------
-   97|    116|}
+   97|    107|}
 
 _Z35sv2_submit_solution_raw_fuzz_targetNSt3__14spanIKhLm18446744073709551615EEE:
-  533|    116|{
-  534|    116|    const CheckGlobals check_globals{};
-  535|    116|    SeedRandomStateForTest(SeedRand::ZEROS);
+  533|    107|{
+  534|    107|    const CheckGlobals check_globals{};
+  535|    107|    SeedRandomStateForTest(SeedRand::ZEROS);
   536|       |
-  537|    116|    DataStream ds{buffer};
-  538|    116|    try {
-  539|    116|        Sv2SubmitSolutionMsg msg;
-  540|    116|        ds >> msg;
-  541|    116|    } catch (const std::ios_base::failure&) {
-  542|    107|    }
-  543|    116|}
+  537|    107|    DataStream ds{buffer};
+  538|    107|    try {
+  539|    107|        Sv2SubmitSolutionMsg msg;
+  540|    107|        ds >> msg;
+  541|    107|    } catch (const std::ios_base::failure&) {
+  542|    101|    }
+  543|    107|}
 
 _ZN20Sv2BasicTestingSetupD2Ev:
    70|      2|{
@@ -1529,106 +1529,106 @@ __gcov_reset:
    13|      2|extern "C" __attribute__((weak)) void __gcov_reset(void) {}
 
 _Z22SeedRandomStateForTest8SeedRand:
-   20|    116|{
-   21|    116|    constexpr auto RANDOM_CTX_SEED{"RANDOM_CTX_SEED"};
+   20|    107|{
+   21|    107|    constexpr auto RANDOM_CTX_SEED{"RANDOM_CTX_SEED"};
    22|       |
    23|       |    // Do this once, on the first call, regardless of seedtype, because once
    24|       |    // MakeRandDeterministicDANGEROUS is called, the output of GetRandHash is
    25|       |    // no longer truly random. It should be enough to get the seed once for the
    26|       |    // process.
-   27|    116|    static const auto g_ctx_seed = []() -> std::optional<uint256> {
-   28|    116|        if (EnableFuzzDeterminism()) return {};
+   27|    107|    static const auto g_ctx_seed = []() -> std::optional<uint256> {
+   28|    107|        if (EnableFuzzDeterminism()) return {};
    29|       |        // If RANDOM_CTX_SEED is set, use that as seed.
-   30|    116|        if (const char* num{std::getenv(RANDOM_CTX_SEED)}) {
-   31|    116|            if (auto num_parsed{uint256::FromUserHex(num)}) {
-   32|    116|                return *num_parsed;
-   33|    116|            } else {
-   34|    116|                std::cerr << RANDOM_CTX_SEED << " must consist of up to " << uint256::size() * 2 << " hex digits (\"0x\" prefix allowed), it was set to: '" << num << "'.\n";
-   35|    116|                std::abort();
-   36|    116|            }
-   37|    116|        }
+   30|    107|        if (const char* num{std::getenv(RANDOM_CTX_SEED)}) {
+   31|    107|            if (auto num_parsed{uint256::FromUserHex(num)}) {
+   32|    107|                return *num_parsed;
+   33|    107|            } else {
+   34|    107|                std::cerr << RANDOM_CTX_SEED << " must consist of up to " << uint256::size() * 2 << " hex digits (\"0x\" prefix allowed), it was set to: '" << num << "'.\n";
+   35|    107|                std::abort();
+   36|    107|            }
+   37|    107|        }
    38|       |        // Otherwise use a (truly) random value.
-   39|    116|        return GetRandHash();
-   40|    116|    }();
+   39|    107|        return GetRandHash();
+   40|    107|    }();
    41|       |
-   42|    116|    g_seeded_g_prng_zero = seedtype == SeedRand::ZEROS;
-   43|    116|    if (EnableFuzzDeterminism()) {
+   42|    107|    g_seeded_g_prng_zero = seedtype == SeedRand::ZEROS;
+   43|    107|    if (EnableFuzzDeterminism()) {
   ------------------
-  |  Branch (43:9): [True: 116, False: 0]
+  |  Branch (43:9): [True: 107, False: 0]
   ------------------
-   44|    116|        Assert(g_seeded_g_prng_zero); // Only SeedRandomStateForTest(SeedRand::ZEROS) is allowed in fuzz tests
+   44|    107|        Assert(g_seeded_g_prng_zero); // Only SeedRandomStateForTest(SeedRand::ZEROS) is allowed in fuzz tests
   ------------------
-  |  |  106|    116|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
+  |  |  106|    107|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
   ------------------
-   45|    116|        Assert(!g_used_g_prng);       // The global PRNG must not have been used before SeedRandomStateForTest(SeedRand::ZEROS)
+   45|    107|        Assert(!g_used_g_prng);       // The global PRNG must not have been used before SeedRandomStateForTest(SeedRand::ZEROS)
   ------------------
-  |  |  106|    116|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
+  |  |  106|    107|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
   ------------------
-   46|    116|    }
-   47|    116|    const uint256& seed{seedtype == SeedRand::FIXED_SEED ? g_ctx_seed.value() : uint256::ZERO};
+   46|    107|    }
+   47|    107|    const uint256& seed{seedtype == SeedRand::FIXED_SEED ? g_ctx_seed.value() : uint256::ZERO};
   ------------------
-  |  Branch (47:25): [True: 0, False: 116]
+  |  Branch (47:25): [True: 0, False: 107]
   ------------------
-   48|    116|    LogInfo("Setting random seed for current tests to %s=%s\n", RANDOM_CTX_SEED, seed.GetHex());
+   48|    107|    LogInfo("Setting random seed for current tests to %s=%s\n", RANDOM_CTX_SEED, seed.GetHex());
   ------------------
-  |  |  241|    116|#define LogInfo(...) LogPrintLevel_(BCLog::LogFlags::ALL, BCLog::Level::Info, __VA_ARGS__)
+  |  |  241|    107|#define LogInfo(...) LogPrintLevel_(BCLog::LogFlags::ALL, BCLog::Level::Info, __VA_ARGS__)
   |  |  ------------------
-  |  |  |  |  236|    116|#define LogPrintLevel_(category, level, ...) LogPrintFormatInternal(std::source_location::current(), category, level, __VA_ARGS__)
+  |  |  |  |  236|    107|#define LogPrintLevel_(category, level, ...) LogPrintFormatInternal(std::source_location::current(), category, level, __VA_ARGS__)
   |  |  ------------------
   ------------------
-   49|    116|    MakeRandDeterministicDANGEROUS(seed);
-   50|    116|}
+   49|    107|    MakeRandDeterministicDANGEROUS(seed);
+   50|    107|}
 
 _ZN12StdLockGuardC2ER8StdMutex:
-   75|    118|    explicit StdLockGuard(StdMutex& cs) EXCLUSIVE_LOCK_FUNCTION(cs) : std::lock_guard<StdMutex>(cs) {}
+   75|    109|    explicit StdLockGuard(StdMutex& cs) EXCLUSIVE_LOCK_FUNCTION(cs) : std::lock_guard<StdMutex>(cs) {}
 
 _ZNK9base_blobILj256EE6GetHexEv:
-   12|    116|{
-   13|    116|    uint8_t m_data_rev[WIDTH];
-   14|  3.82k|    for (int i = 0; i < WIDTH; ++i) {
+   12|    107|{
+   13|    107|    uint8_t m_data_rev[WIDTH];
+   14|  3.53k|    for (int i = 0; i < WIDTH; ++i) {
   ------------------
-  |  Branch (14:21): [True: 3.71k, False: 116]
+  |  Branch (14:21): [True: 3.42k, False: 107]
   ------------------
-   15|  3.71k|        m_data_rev[i] = m_data[WIDTH - 1 - i];
-   16|  3.71k|    }
-   17|    116|    return HexStr(m_data_rev);
-   18|    116|}
+   15|  3.42k|        m_data_rev[i] = m_data[WIDTH - 1 - i];
+   16|  3.42k|    }
+   17|    107|    return HexStr(m_data_rev);
+   18|    107|}
 
 _ZN9base_blobILj256EE11UnserializeI12ParamsStreamIR10SpanReader20TransactionSerParamsEEEvRT_:
-  119|    280|    {
-  120|    280|        s.read(MakeWritableByteSpan(m_data));
-  121|    280|    }
+  119|    265|    {
+  120|    265|        s.read(MakeWritableByteSpan(m_data));
+  121|    265|    }
 _ZN9base_blobILj256EE4sizeEv:
-  107|    116|    static constexpr unsigned int size() { return WIDTH; }
+  107|    107|    static constexpr unsigned int size() { return WIDTH; }
 _ZNK9base_blobILj256EE4dataEv:
-   98|    116|    constexpr const unsigned char* data() const { return m_data.data(); }
+   98|    107|    constexpr const unsigned char* data() const { return m_data.data(); }
 _ZN7uint256C2Ev:
-  200|    280|    constexpr uint256() = default;
+  200|    265|    constexpr uint256() = default;
 _ZN9base_blobILj256EEC2Ev:
-   35|    280|    constexpr base_blob() : m_data() {}
+   35|    265|    constexpr base_blob() : m_data() {}
 
 _Z22inline_assertion_checkILb1ERPKNSt3__18functionIFvNS0_4spanIKhLm18446744073709551615EEEEEEEOT0_SB_PKciSD_SD_:
-   77|    116|{
-   78|    116|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
+   77|    107|{
+   78|    107|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
   ------------------
-  |  Branch (78:9): [True: 116, Folded]
+  |  Branch (78:9): [True: 107, Folded]
   |  Branch (78:22): [Folded, False: 0]
   |  Branch (78:54): [True: 0, Folded]
   |  Branch (78:73): [Folded, False: 0]
   ------------------
-   79|    116|        if (!val) {
+   79|    107|        if (!val) {
   ------------------
-  |  Branch (79:13): [True: 0, False: 116]
+  |  Branch (79:13): [True: 0, False: 107]
   ------------------
    80|      0|            assertion_fail(file, line, func, assertion);
    81|      0|        }
-   82|    116|    }
-   83|    116|    return std::forward<T>(val);
-   84|    116|}
+   82|    107|    }
+   83|    107|    return std::forward<T>(val);
+   84|    107|}
 _Z21EnableFuzzDeterminismv:
-   35|    116|{
-   36|    116|    if constexpr (G_FUZZING_BUILD) {
-   37|    116|        return true;
+   35|    107|{
+   36|    107|    if constexpr (G_FUZZING_BUILD) {
+   37|    107|        return true;
    38|       |    } else if constexpr (!G_ABORT_ON_FAILED_ASSUME) {
    39|       |        // Running fuzz tests is always disabled if Assume() doesn't abort
    40|       |        // (ie, non-fuzz non-debug builds), as otherwise tests which
@@ -1638,70 +1638,70 @@ _Z21EnableFuzzDeterminismv:
    44|       |    } else {
    45|       |        return g_enable_dynamic_fuzz_determinism;
    46|       |    }
-   47|    116|}
+   47|    107|}
 _Z22inline_assertion_checkILb1ERNSt3__16atomicIbEEEOT0_S5_PKciS7_S7_:
-   77|    116|{
-   78|    116|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
+   77|    107|{
+   78|    107|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
   ------------------
-  |  Branch (78:9): [True: 116, Folded]
+  |  Branch (78:9): [True: 107, Folded]
   |  Branch (78:22): [Folded, False: 0]
   |  Branch (78:54): [True: 0, Folded]
   |  Branch (78:73): [Folded, False: 0]
   ------------------
-   79|    116|        if (!val) {
+   79|    107|        if (!val) {
   ------------------
-  |  Branch (79:13): [True: 0, False: 116]
+  |  Branch (79:13): [True: 0, False: 107]
   ------------------
    80|      0|            assertion_fail(file, line, func, assertion);
    81|      0|        }
-   82|    116|    }
-   83|    116|    return std::forward<T>(val);
-   84|    116|}
+   82|    107|    }
+   83|    107|    return std::forward<T>(val);
+   84|    107|}
 _Z22inline_assertion_checkILb1EbEOT0_S1_PKciS3_S3_:
-   77|    234|{
-   78|    234|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
+   77|    216|{
+   78|    216|    if (IS_ASSERT || std::is_constant_evaluated() || G_FUZZING_BUILD || G_ABORT_ON_FAILED_ASSUME) {
   ------------------
-  |  Branch (78:9): [True: 234, Folded]
+  |  Branch (78:9): [True: 216, Folded]
   |  Branch (78:22): [Folded, False: 0]
   |  Branch (78:54): [True: 0, Folded]
   |  Branch (78:73): [Folded, False: 0]
   ------------------
-   79|    234|        if (!val) {
+   79|    216|        if (!val) {
   ------------------
-  |  Branch (79:13): [True: 0, False: 234]
+  |  Branch (79:13): [True: 0, False: 216]
   ------------------
    80|      0|            assertion_fail(file, line, func, assertion);
    81|      0|        }
-   82|    234|    }
-   83|    234|    return std::forward<T>(val);
-   84|    234|}
+   82|    216|    }
+   83|    216|    return std::forward<T>(val);
+   84|    216|}
 
 _Z10CheckedAddImENSt3__18optionalIT_EES2_S2_:
-   27|    652|{
-   28|    652|    if (AdditionOverflow(i, j)) {
+   27|    598|{
+   28|    598|    if (AdditionOverflow(i, j)) {
   ------------------
-  |  Branch (28:9): [True: 0, False: 652]
+  |  Branch (28:9): [True: 0, False: 598]
   ------------------
    29|      0|        return std::nullopt;
    30|      0|    }
-   31|    652|    return i + j;
-   32|    652|}
+   31|    598|    return i + j;
+   32|    598|}
 _Z16AdditionOverflowImEbT_S0_:
-   16|    652|{
-   17|    652|    static_assert(std::is_integral_v<T>, "Integral required.");
+   16|    598|{
+   17|    598|    static_assert(std::is_integral_v<T>, "Integral required.");
    18|       |    if constexpr (std::numeric_limits<T>::is_signed) {
    19|       |        return (i > 0 && j > std::numeric_limits<T>::max() - i) ||
    20|       |               (i < 0 && j < std::numeric_limits<T>::min() - i);
    21|       |    }
-   22|    652|    return std::numeric_limits<T>::max() - i < j;
-   23|    652|}
+   22|    598|    return std::numeric_limits<T>::max() - i < j;
+   23|    598|}
 
 _Z11SetMockTimeNSt3__16chrono8durationIxNS_5ratioILl1ELl1EEEEE:
-   43|    118|{
-   44|    118|    Assert(mock_time_in >= 0s);
+   43|    109|{
+   44|    109|    Assert(mock_time_in >= 0s);
   ------------------
-  |  |  106|    118|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
+  |  |  106|    109|#define Assert(val) inline_assertion_check<true>(val, __FILE__, __LINE__, __func__, #val)
   ------------------
-   45|    118|    g_mock_time.store(mock_time_in, std::memory_order_relaxed);
-   46|    118|}
+   45|    109|    g_mock_time.store(mock_time_in, std::memory_order_relaxed);
+   46|    109|}
 

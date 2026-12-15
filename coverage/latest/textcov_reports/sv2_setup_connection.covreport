@@ -518,26 +518,26 @@ random.cpp:_ZN16secure_allocatorIN12_GLOBAL__N_18RNGStateEE10deallocateEPS1_m:
    42|      2|    }
 
 _ZN25zero_after_free_allocatorISt4byteE10deallocateEPS0_m:
-   30|    330|    {
-   31|    330|        if (p != nullptr)
+   30|    328|    {
+   31|    328|        if (p != nullptr)
   ------------------
-  |  Branch (31:13): [True: 330, False: 0]
+  |  Branch (31:13): [True: 328, False: 0]
   ------------------
-   32|    330|            memory_cleanse(p, sizeof(T) * n);
-   33|    330|        std::allocator<T>{}.deallocate(p, n);
-   34|    330|    }
+   32|    328|            memory_cleanse(p, sizeof(T) * n);
+   33|    328|        std::allocator<T>{}.deallocate(p, n);
+   34|    328|    }
 _ZN25zero_after_free_allocatorISt4byteE8allocateEm:
-   25|    330|    {
-   26|    330|        return std::allocator<T>{}.allocate(n);
-   27|    330|    }
+   25|    328|    {
+   26|    328|        return std::allocator<T>{}.allocate(n);
+   27|    328|    }
 
 _Z14memory_cleansePvm:
-   15|    454|{
+   15|    452|{
    16|       |#if defined(WIN32)
    17|       |    /* SecureZeroMemory is guaranteed not to be optimized out. */
    18|       |    SecureZeroMemory(ptr, len);
    19|       |#else
-   20|    454|    std::memset(ptr, 0, len);
+   20|    452|    std::memset(ptr, 0, len);
    21|       |
    22|       |    /* Memory barrier that scares the compiler away from optimizing out the memset.
    23|       |     *
@@ -550,9 +550,9 @@ _Z14memory_cleansePvm:
    30|       |     * just not remove it entirely. See "Dead Store Elimination (Still) Considered Harmful" by
    31|       |     * Yang et al. (USENIX Security 2017) for more background.
    32|       |     */
-   33|    454|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
-   34|    454|#endif
-   35|    454|}
+   33|    452|    __asm__ __volatile__("" : : "r"(ptr) : "memory");
+   34|    452|#endif
+   35|    452|}
 
 _ZN5ArenaD2Ev:
    48|      2|Arena::~Arena() = default;
@@ -860,14 +860,14 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
   214|    280|  uint64_t result = 0;
   215|    280|  size_t offset = 0;
   216|       |
-  217|    388|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
+  217|    387|  while (offset < sizeof(T) * CHAR_BIT && (range >> offset) > 0 &&
   ------------------
-  |  Branch (217:10): [True: 388, False: 0]
-  |  Branch (217:43): [True: 280, False: 108]
+  |  Branch (217:10): [True: 387, False: 0]
+  |  Branch (217:43): [True: 280, False: 107]
   ------------------
   218|    280|         remaining_bytes_ != 0) {
   ------------------
-  |  Branch (218:10): [True: 108, False: 172]
+  |  Branch (218:10): [True: 107, False: 173]
   ------------------
   219|       |    // Pull bytes off the end of the seed data. Experimentally, this seems to
   220|       |    // allow the fuzzer to more easily explore the input space. This makes
@@ -875,10 +875,10 @@ _ZN18FuzzedDataProvider22ConsumeIntegralInRangeImEET_S1_S1_:
   222|       |    // and this data is often used to encode length of data read by
   223|       |    // |ConsumeBytes|. Separating out read lengths makes it easier modify the
   224|       |    // contents of the data that is actually read.
-  225|    108|    --remaining_bytes_;
-  226|    108|    result = (result << CHAR_BIT) | data_ptr_[remaining_bytes_];
-  227|    108|    offset += CHAR_BIT;
-  228|    108|  }
+  225|    107|    --remaining_bytes_;
+  226|    107|    result = (result << CHAR_BIT) | data_ptr_[remaining_bytes_];
+  227|    107|    offset += CHAR_BIT;
+  228|    107|  }
   229|       |
   230|       |  // Avoid division by 0, in case |range + 1| results in overflow.
   231|    280|  if (range != std::numeric_limits<decltype(range)>::max())
